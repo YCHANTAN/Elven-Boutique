@@ -1,0 +1,14 @@
+# Environment & Secret files
+.env
+.env.*
+
+# Internal documentation (Excluded from GitHub repository)
+FEEDBACK_TO_AI.md
+PROJECT_REQUIREMENTS.md
+
+# Dependencies & Build artifacts
+node_modules/
+dist/
+dist-ssr/
+build/
+*.log
