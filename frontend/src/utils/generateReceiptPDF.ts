@@ -1,163 +1,145 @@
 import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 import { Order } from '../types';
 
-export const generateReceiptPDF = (order: Order) => {
-  const doc = new jsPDF({
-    orientation: 'portrait',
-    unit: 'mm',
-    format: 'a4',
-  });
-
-  // Header Background Banner (Forest Green)
-  doc.setFillColor(44, 74, 62); // #2C4A3E
-  doc.rect(0, 0, 210, 42, 'F');
-
-  // Store Brand Name
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(22);
-  doc.setTextColor(250, 248, 245); // Warm white
-  doc.text('ELVEN BOUTIQUE', 15, 20);
-
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9);
-  doc.setTextColor(200, 215, 205);
-  doc.text('PREMIUM FLORAL STUDIO & BOUTIQUE', 15, 27);
-
-  // Title on Right Header
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(14);
-  doc.setTextColor(255, 255, 255);
-  doc.text('OFFICIAL RECEIPT', 195, 20, { align: 'right' });
-
+export const generateReceiptPDF = async (order: Order) => {
   const formattedDate = new Date(order.createdAt).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
   });
 
-  doc.setFontSize(9);
-  doc.setFont('helvetica', 'normal');
-  doc.text(`DATE: ${formattedDate}`, 195, 27, { align: 'right' });
+  // Create temporary container for receipt HTML rendering
+  const container = document.createElement('div');
+  container.style.position = 'absolute';
+  container.style.left = '-9999px';
+  container.style.top = '0';
+  container.style.width = '794px'; // A4 width standard at 96 DPI
+  container.style.backgroundColor = '#FAF8F5';
+  container.style.fontFamily = "'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif";
+  container.style.color = '#2B2B2B';
+  container.style.padding = '0';
+  container.style.boxSizing = 'border-box';
 
-  let y = 52;
+  container.innerHTML = `
+    <div style="padding: 40px; background-color: #FAF8F5; width: 100%; box-sizing: border-box;">
+      <!-- Header Banner -->
+      <div style="background-color: #2C4A3E; color: #FAF8F5; padding: 28px 32px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; box-shadow: 0 4px 12px rgba(44,74,62,0.15);">
+        <div>
+          <h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: 1px; color: #FAF8F5;">ELVEN BOUTIQUE</h1>
+          <p style="margin: 4px 0 0 0; font-size: 11px; opacity: 0.9; text-transform: uppercase; letter-spacing: 1.5px; color: #C8D7CD;">Premium Floral Studio & Boutique</p>
+        </div>
+        <div style="text-align: right;">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #FAF8F5;">Official Receipt</h2>
+          <p style="margin: 4px 0 0 0; font-size: 11px; opacity: 0.9; color: #C8D7CD;">Date: ${formattedDate}</p>
+        </div>
+      </div>
 
-  // Order Details Summary Bar
-  doc.setFillColor(245, 243, 238);
-  doc.roundedRect(15, y, 180, 22, 3, 3, 'F');
+      <!-- Order Details Summary Bar -->
+      <div style="background-color: #F0EDE6; border: 1px solid #E2DDD5; border-radius: 14px; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px;">
+        <div>
+          <span style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #666666;">Order Number</span>
+          <p style="margin: 3px 0 0 0; font-family: monospace; font-size: 18px; font-weight: 700; color: #2C4A3E;">${order.orderNumber}</p>
+        </div>
+        <div>
+          <span style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #666666;">Status</span>
+          <p style="margin: 3px 0 0 0; font-size: 12px; font-weight: 700; color: #2C4A3E; text-transform: uppercase;">${order.status.replace(/_/g, ' ')}</p>
+        </div>
+        <div style="text-align: right;">
+          <span style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #666666;">Payment Method</span>
+          <p style="margin: 3px 0 0 0; font-size: 12px; font-weight: 700; color: #2C4A3E; text-transform: capitalize;">${order.paymentMethod.replace(/_/g, ' ')}</p>
+        </div>
+      </div>
 
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(10);
-  doc.setTextColor(44, 74, 62);
-  doc.text(`Order Number: ${order.orderNumber}`, 22, y + 9);
+      <!-- Customer & Delivery Details Grid -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px;">
+        <div style="background-color: #FFFFFF; border: 1px solid #E2DDD5; border-radius: 14px; padding: 20px;">
+          <h3 style="margin: 0 0 12px 0; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #2C4A3E; border-bottom: 1px solid #F0EDE6; padding-bottom: 8px;">Customer Details</h3>
+          <p style="margin: 0 0 4px 0; font-size: 13px; font-weight: 600; color: #2C4A3E;">${order.customerName}</p>
+          <p style="margin: 0 0 4px 0; font-size: 12px; color: #666666;">Email: ${order.customerEmail}</p>
+          <p style="margin: 0; font-size: 12px; color: #666666;">Phone: ${order.customerPhone}</p>
+        </div>
 
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9);
-  doc.setTextColor(102, 102, 102);
-  doc.text(`Status: ${order.status.replace(/_/g, ' ')}`, 22, y + 16);
+        <div style="background-color: #FFFFFF; border: 1px solid #E2DDD5; border-radius: 14px; padding: 20px;">
+          <h3 style="margin: 0 0 12px 0; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #2C4A3E; border-bottom: 1px solid #F0EDE6; padding-bottom: 8px;">Delivery Destination</h3>
+          <p style="margin: 0; font-size: 12px; color: #434343; line-height: 1.5;">${order.deliveryAddress}</p>
+        </div>
+      </div>
 
-  doc.setFont('helvetica', 'bold');
-  doc.setTextColor(44, 74, 62);
-  doc.text(`Payment Method: ${order.paymentMethod.replace(/_/g, ' ')}`, 188, y + 12, { align: 'right' });
+      <!-- Itemized Arrangements Table -->
+      <div style="background-color: #FFFFFF; border: 1px solid #E2DDD5; border-radius: 14px; overflow: hidden; margin-bottom: 28px;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+          <thead>
+            <tr style="background-color: #2C4A3E; color: #FAF8F5; font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">
+              <th style="padding: 14px 20px; color: #FAF8F5;">Flower Arrangement</th>
+              <th style="padding: 14px 20px; text-align: center; color: #FAF8F5;">Qty</th>
+              <th style="padding: 14px 20px; text-align: right; color: #FAF8F5;">Unit Price</th>
+              <th style="padding: 14px 20px; text-align: right; color: #FAF8F5;">Total Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${(order.items || []).map((item, idx) => `
+              <tr style="border-bottom: 1px solid #F0EDE6; background-color: ${idx % 2 === 1 ? '#FAF8F5' : '#FFFFFF'}; font-size: 13px;">
+                <td style="padding: 14px 20px; font-weight: 600; color: #2C4A3E;">${item.product?.name || 'Bouquet Arrangement'}</td>
+                <td style="padding: 14px 20px; text-align: center; color: #666666;">${item.quantity}</td>
+                <td style="padding: 14px 20px; text-align: right; color: #434343;">₱${item.price.toLocaleString('en-PH', { minimumFractionDigits: 2 })}</td>
+                <td style="padding: 14px 20px; text-align: right; font-weight: 700; color: #2C4A3E;">₱${(item.price * item.quantity).toLocaleString('en-PH', { minimumFractionDigits: 2 })}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
 
-  y += 32;
+      <!-- Summary & Totals -->
+      <div style="display: flex; justify-content: flex-end; margin-bottom: 36px;">
+        <div style="width: 280px; background-color: #FFFFFF; border: 1px solid #E2DDD5; border-radius: 14px; padding: 20px;">
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #666666; margin-bottom: 8px;">
+            <span>Subtotal</span>
+            <span style="font-weight: 600; color: #2C4A3E;">₱${order.total.toLocaleString('en-PH', { minimumFractionDigits: 2 })}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #666666; margin-bottom: 12px;">
+            <span>Delivery Fee</span>
+            <span style="font-weight: 600; color: #2E6F40;">FREE</span>
+          </div>
+          <div style="border-top: 1.5px border-dashed #E2DDD5; padding-top: 12px; display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; color: #2C4A3E;">
+            <span>Total Paid</span>
+            <span>₱${order.total.toLocaleString('en-PH', { minimumFractionDigits: 2 })}</span>
+          </div>
+        </div>
+      </div>
 
-  // Customer & Delivery Grid
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(10);
-  doc.setTextColor(44, 74, 62);
-  doc.text('CUSTOMER DETAILS', 15, y);
-  doc.text('DELIVERY DESTINATION', 110, y);
+      <!-- Footer -->
+      <div style="border-top: 1px solid #E2DDD5; padding-top: 20px; text-align: center; font-size: 11px; color: #888888; font-style: italic;">
+        <p style="margin: 0 0 4px 0;">Thank you for trusting Elven Boutique with your floral arrangements.</p>
+        <p style="margin: 0;">Elven Boutique — Premium Floral Studio</p>
+      </div>
+    </div>
+  `;
 
-  doc.setLineWidth(0.4);
-  doc.setDrawColor(200, 200, 200);
-  doc.line(15, y + 3, 95, y + 3);
-  doc.line(110, y + 3, 195, y + 3);
+  document.body.appendChild(container);
 
-  y += 10;
+  try {
+    const canvas = await html2canvas(container, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: '#FAF8F5',
+    });
 
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9);
-  doc.setTextColor(43, 43, 43);
-  doc.text(`Name: ${order.customerName}`, 15, y);
-  doc.text(`Email: ${order.customerEmail}`, 15, y + 6);
-  doc.text(`Phone: ${order.customerPhone}`, 15, y + 12);
+    const imgData = canvas.toDataURL('image/png');
+    const pdf = new jsPDF({
+      orientation: 'portrait',
+      unit: 'mm',
+      format: 'a4',
+    });
 
-  // Address wrapping
-  const splitAddress = doc.splitTextToSize(order.deliveryAddress, 85);
-  doc.text(splitAddress, 110, y);
+    const imgWidth = 210; // A4 width mm
+    const imgHeight = (canvas.height * imgWidth) / canvas.width;
 
-  y += Math.max(20, splitAddress.length * 6 + 4);
-
-  // Items Table Header
-  doc.setFillColor(44, 74, 62);
-  doc.rect(15, y, 180, 9, 'F');
-
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(9);
-  doc.setTextColor(255, 255, 255);
-  doc.text('FLOWER ARRANGEMENT', 20, y + 6);
-  doc.text('QTY', 125, y + 6, { align: 'center' });
-  doc.text('UNIT PRICE', 155, y + 6, { align: 'right' });
-  doc.text('AMOUNT', 190, y + 6, { align: 'right' });
-
-  y += 9;
-
-  // Table Body Rows
-  doc.setFont('helvetica', 'normal');
-  doc.setTextColor(43, 43, 43);
-
-  order.items?.forEach((item, idx) => {
-    if (idx % 2 === 1) {
-      doc.setFillColor(248, 247, 244);
-      doc.rect(15, y, 180, 9.5, 'F');
-    }
-
-    doc.text(item.product?.name || 'Bouquet Arrangement', 20, y + 6.5);
-    doc.text(`${item.quantity}`, 125, y + 6.5, { align: 'center' });
-    doc.text(`PHP ${item.price.toLocaleString('en-PH', { minimumFractionDigits: 2 })}`, 155, y + 6.5, { align: 'right' });
-    doc.text(`PHP ${(item.price * item.quantity).toLocaleString('en-PH', { minimumFractionDigits: 2 })}`, 190, y + 6.5, { align: 'right' });
-
-    y += 9.5;
-  });
-
-  doc.setDrawColor(220, 220, 220);
-  doc.line(15, y, 195, y);
-
-  y += 10;
-
-  // Totals Summary Box
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9);
-  doc.setTextColor(102, 102, 102);
-
-  doc.text('Subtotal:', 140, y);
-  doc.text(`PHP ${order.total.toLocaleString('en-PH', { minimumFractionDigits: 2 })}`, 190, y, { align: 'right' });
-
-  y += 6;
-  doc.text('Delivery Fee:', 140, y);
-  doc.text('FREE', 190, y, { align: 'right' });
-
-  y += 8;
-  doc.setFillColor(245, 243, 238);
-  doc.roundedRect(135, y - 4, 60, 11, 2, 2, 'F');
-
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(11);
-  doc.setTextColor(44, 74, 62);
-  doc.text('Total Paid:', 140, y + 3);
-  doc.text(`PHP ${order.total.toLocaleString('en-PH', { minimumFractionDigits: 2 })}`, 190, y + 3, { align: 'right' });
-
-  // Footer Note
-  y = 265;
-  doc.setDrawColor(220, 220, 220);
-  doc.line(15, y, 195, y);
-
-  doc.setFont('helvetica', 'italic');
-  doc.setFontSize(8);
-  doc.setTextColor(120, 120, 120);
-  doc.text('Thank you for trusting Elven Boutique. For any inquiries regarding your order, please contact support.', 105, y + 6, { align: 'center' });
-  doc.text('Elven Boutique - Premium Floral Studio', 105, y + 10, { align: 'center' });
-
-  // Download PDF
-  doc.save(`Receipt-${order.orderNumber}.pdf`);
+    pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight);
+    pdf.save(`Receipt-${order.orderNumber}.pdf`);
+  } catch (err) {
+    console.error('Error generating PDF receipt:', err);
+  } finally {
+    document.body.removeChild(container);
+  }
 };
