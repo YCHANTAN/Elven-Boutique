@@ -114,8 +114,8 @@ export const generateReceiptPDF = (order: Order) => {
 
     doc.text(item.product?.name || 'Bouquet Arrangement', 20, y + 6.5);
     doc.text(`${item.quantity}`, 125, y + 6.5, { align: 'center' });
-    doc.text(`₱${item.price.toLocaleString('en-PH', { minimumFractionDigits: 2 })}`, 155, y + 6.5, { align: 'right' });
-    doc.text(`₱${(item.price * item.quantity).toLocaleString('en-PH', { minimumFractionDigits: 2 })}`, 190, y + 6.5, { align: 'right' });
+    doc.text(`PHP ${item.price.toLocaleString('en-PH', { minimumFractionDigits: 2 })}`, 155, y + 6.5, { align: 'right' });
+    doc.text(`PHP ${(item.price * item.quantity).toLocaleString('en-PH', { minimumFractionDigits: 2 })}`, 190, y + 6.5, { align: 'right' });
 
     y += 9.5;
   });
@@ -131,7 +131,7 @@ export const generateReceiptPDF = (order: Order) => {
   doc.setTextColor(102, 102, 102);
 
   doc.text('Subtotal:', 140, y);
-  doc.text(`₱${order.total.toLocaleString('en-PH', { minimumFractionDigits: 2 })}`, 190, y, { align: 'right' });
+  doc.text(`PHP ${order.total.toLocaleString('en-PH', { minimumFractionDigits: 2 })}`, 190, y, { align: 'right' });
 
   y += 6;
   doc.text('Delivery Fee:', 140, y);
@@ -145,7 +145,7 @@ export const generateReceiptPDF = (order: Order) => {
   doc.setFontSize(11);
   doc.setTextColor(44, 74, 62);
   doc.text('Total Paid:', 140, y + 3);
-  doc.text(`₱${order.total.toLocaleString('en-PH', { minimumFractionDigits: 2 })}`, 190, y + 3, { align: 'right' });
+  doc.text(`PHP ${order.total.toLocaleString('en-PH', { minimumFractionDigits: 2 })}`, 190, y + 3, { align: 'right' });
 
   // Footer Note
   y = 265;
