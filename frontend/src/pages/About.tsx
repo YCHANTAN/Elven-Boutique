@@ -1,0 +1,84 @@
+import React from 'react';
+import { ArrowRight, Compass, Heart, Shield } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+
+const About: React.FC = () => {
+  return (
+    <motion.div 
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+      className="pb-20"
+    >
+      {/* Story Banner */}
+      <section className="bg-secondary-dark/60 py-20 px-6 text-center border-b border-secondary-dark">
+        <div className="max-w-2xl mx-auto space-y-4">
+          <span className="text-xs uppercase tracking-widest text-primary font-semibold">Our Philosophy</span>
+          <h1 className="text-3xl sm:text-4xl font-serif text-primary-dark">Botanical Artistry</h1>
+          <p className="text-sm text-text-light font-light leading-relaxed max-w-lg mx-auto">
+            We believe flowers have a voice of their own. Our mission is to combine natural forest beauty with sophisticated modern designs.
+          </p>
+        </div>
+      </section>
+
+      {/* Philosophy Section */}
+      <section className="max-w-5xl mx-auto px-4 mt-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-soft bg-secondary-dark border">
+          <img
+            src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=600&q=80"
+            alt="Boutique greenhouse"
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="space-y-6">
+          <h2 className="text-2xl font-serif text-primary-dark">A Sanctuary for Nature Lovers</h2>
+          <p className="text-sm text-text-light font-light leading-relaxed">
+            Founded in 2026, Elven Boutique is a specialized floral studio in the heart of Valoria. We work with local organic growers to bring you the freshest, healthiest stems, choosing unique wild forest varieties over standardized commercial ones.
+          </p>
+          <p className="text-sm text-text-light font-light leading-relaxed">
+            Each arrangement is custom crafted by our master florists, ensuring no two bouquets are exactly identical. We wrap our arrangements in biodegradable premium fabrics and deliver them in chilled compartments to maintain their field-fresh vitality.
+          </p>
+
+          <div className="grid grid-cols-2 gap-6 pt-4">
+            <div className="space-y-1.5">
+              <div className="flex items-center text-primary font-medium text-xs space-x-1.5">
+                <Compass className="w-4 h-4 text-accent-dark" />
+                <span>Locally Sourced</span>
+              </div>
+              <p className="text-[11px] text-text-light font-light leading-normal">
+                Supporting organic flower nurseries within 50 miles.
+              </p>
+            </div>
+            <div className="space-y-1.5">
+              <div className="flex items-center text-primary font-medium text-xs space-x-1.5">
+                <Shield className="w-4 h-4 text-accent-dark" />
+                <span>Zero Plastic</span>
+              </div>
+              <p className="text-[11px] text-text-light font-light leading-normal">
+                100% recyclable, plant-based linen wraps and ties.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-primary text-secondary text-center py-16 px-6 mt-20 max-w-4xl mx-auto rounded-2xl shadow-premium border border-primary-dark">
+        <div className="space-y-6">
+          <h2 className="text-2xl font-serif text-white">Let Us Design Your Space</h2>
+          <p className="text-sm text-accent-light leading-relaxed max-w-md mx-auto">
+            From single bedside buds to large-scale weddings and corporate installations, we curate flora that tells your unique story.
+          </p>
+          <div className="pt-2">
+            <Link to="/" className="btn-primary bg-secondary text-primary hover:bg-white hover:text-primary-dark flex flex-row items-center justify-center max-w-xs mx-auto space-x-2 whitespace-nowrap">
+              <span>View Collections</span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
+            </Link>
+          </div>
+        </div>
+      </section>
+    </motion.div>
+  );
+};
+
+export default About;
