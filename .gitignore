@@ -5,6 +5,7 @@
 # Internal documentation (Excluded from GitHub repository)
 FEEDBACK_TO_AI.md
 PROJECT_REQUIREMENTS.md
+AGENTS.md
 
 # Dependencies & Build artifacts
 node_modules/
