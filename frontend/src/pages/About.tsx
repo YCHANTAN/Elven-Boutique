@@ -9,50 +9,50 @@ const About: React.FC = () => {
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
-      className="pb-20"
+      className="pb-16 sm:pb-20"
     >
       {/* Story Banner */}
-      <section className="bg-secondary-dark/60 py-20 px-6 text-center border-b border-secondary-dark">
-        <div className="max-w-2xl mx-auto space-y-4">
-          <span className="text-xs uppercase tracking-widest text-primary font-semibold">Our Philosophy</span>
-          <h1 className="text-3xl sm:text-4xl font-serif text-primary-dark">Botanical Artistry</h1>
-          <p className="text-sm text-text-light font-light leading-relaxed max-w-lg mx-auto">
+      <section className="bg-secondary-dark/60 py-12 sm:py-20 px-4 sm:px-6 text-center border-b border-secondary-dark">
+        <div className="max-w-2xl mx-auto space-y-3 sm:space-y-4">
+          <span className="text-[10px] sm:text-xs uppercase tracking-widest text-primary font-semibold">Our Philosophy</span>
+          <h1 className="text-2xl sm:text-4xl font-serif text-primary-dark">Botanical Artistry</h1>
+          <p className="text-xs sm:text-sm text-text-light font-light leading-relaxed max-w-lg mx-auto">
             We believe flowers have a voice of their own. Our mission is to combine natural forest beauty with sophisticated modern designs.
           </p>
         </div>
       </section>
 
       {/* Philosophy Section */}
-      <section className="max-w-5xl mx-auto px-4 mt-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-soft bg-secondary-dark border">
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 mt-10 sm:mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+        <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-soft bg-secondary-dark border border-secondary-dark/80">
           <img
             src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=600&q=80"
             alt="Boutique greenhouse"
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="space-y-6">
-          <h2 className="text-2xl font-serif text-primary-dark">A Sanctuary for Nature Lovers</h2>
-          <p className="text-sm text-text-light font-light leading-relaxed">
+        <div className="space-y-5 sm:space-y-6">
+          <h2 className="text-xl sm:text-2xl font-serif text-primary-dark">A Sanctuary for Nature Lovers</h2>
+          <p className="text-xs sm:text-sm text-text-light font-light leading-relaxed">
             Founded in 2026, Elven Boutique is a specialized floral studio in the heart of Valoria. We work with local organic growers to bring you the freshest, healthiest stems, choosing unique wild forest varieties over standardized commercial ones.
           </p>
-          <p className="text-sm text-text-light font-light leading-relaxed">
+          <p className="text-xs sm:text-sm text-text-light font-light leading-relaxed">
             Each arrangement is custom crafted by our master florists, ensuring no two bouquets are exactly identical. We wrap our arrangements in biodegradable premium fabrics and deliver them in chilled compartments to maintain their field-fresh vitality.
           </p>
 
-          <div className="grid grid-cols-2 gap-6 pt-4">
-            <div className="space-y-1.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 pt-2 sm:pt-4">
+            <div className="space-y-1.5 p-3.5 bg-white rounded-xl border border-secondary-dark/60">
               <div className="flex items-center text-primary font-medium text-xs space-x-1.5">
-                <Compass className="w-4 h-4 text-accent-dark" />
+                <Compass className="w-4 h-4 text-accent-dark shrink-0" />
                 <span>Locally Sourced</span>
               </div>
               <p className="text-[11px] text-text-light font-light leading-normal">
                 Supporting organic flower nurseries within 50 miles.
               </p>
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-1.5 p-3.5 bg-white rounded-xl border border-secondary-dark/60">
               <div className="flex items-center text-primary font-medium text-xs space-x-1.5">
-                <Shield className="w-4 h-4 text-accent-dark" />
+                <Shield className="w-4 h-4 text-accent-dark shrink-0" />
                 <span>Zero Plastic</span>
               </div>
               <p className="text-[11px] text-text-light font-light leading-normal">
@@ -63,14 +63,14 @@ const About: React.FC = () => {
         </div>
       </section>
 
-      <section className="bg-primary text-secondary text-center py-16 px-6 mt-20 max-w-4xl mx-auto rounded-2xl shadow-premium border border-primary-dark">
-        <div className="space-y-6">
-          <h2 className="text-2xl font-serif text-white">Let Us Design Your Space</h2>
-          <p className="text-sm text-accent-light leading-relaxed max-w-md mx-auto">
+      <section className="bg-primary text-secondary text-center py-12 sm:py-16 px-4 sm:px-6 mt-14 sm:mt-20 max-w-4xl mx-auto rounded-2xl shadow-premium border border-primary-dark mx-4 sm:mx-auto">
+        <div className="space-y-5 sm:space-y-6">
+          <h2 className="text-xl sm:text-2xl font-serif text-white">Let Us Design Your Space</h2>
+          <p className="text-xs sm:text-sm text-accent-light leading-relaxed max-w-md mx-auto">
             From single bedside buds to large-scale weddings and corporate installations, we curate flora that tells your unique story.
           </p>
           <div className="pt-2">
-            <Link to="/" className="btn-primary bg-secondary text-primary hover:bg-white hover:text-primary-dark flex flex-row items-center justify-center max-w-xs mx-auto space-x-2 whitespace-nowrap">
+            <Link to="/" className="btn-primary bg-secondary text-primary hover:bg-white hover:text-primary-dark flex flex-row items-center justify-center max-w-xs mx-auto space-x-2 whitespace-nowrap text-xs sm:text-sm py-3">
               <span>View Collections</span>
               <ArrowRight className="w-4 h-4 shrink-0" />
             </Link>

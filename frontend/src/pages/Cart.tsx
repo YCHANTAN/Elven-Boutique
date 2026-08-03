@@ -34,22 +34,22 @@ const Cart: React.FC = () => {
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12"
     >
-      <h1 className="text-2xl font-serif text-primary-dark mb-10">Shopping Cart</h1>
+      <h1 className="text-xl sm:text-2xl font-serif text-primary-dark mb-6 sm:mb-10">Shopping Cart</h1>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 items-start">
         {/* Cart Items List */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="lg:col-span-2 space-y-4 sm:space-y-6">
           {cartItems.map((item) => (
             <motion.div
               key={item.product.id}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-5 bg-white border border-secondary-dark rounded-2xl shadow-soft gap-4"
+              className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 sm:p-5 bg-white border border-secondary-dark rounded-2xl shadow-soft gap-4"
             >
               {/* Product Info */}
-              <div className="flex items-center space-x-4">
+              <div className="flex items-center space-x-3 sm:space-x-4 w-full sm:w-auto">
                 <div className="w-16 h-20 rounded-xl overflow-hidden bg-secondary-dark border shrink-0">
                   <img
                     src={item.product.image}
@@ -57,9 +57,9 @@ const Cart: React.FC = () => {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div>
-                  <h3 className="text-sm font-semibold text-primary-dark">{item.product.name}</h3>
-                  <span className="text-[10px] tracking-wider uppercase font-semibold text-accent-dark">
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-xs sm:text-sm font-semibold text-primary-dark truncate">{item.product.name}</h3>
+                  <span className="text-[10px] tracking-wider uppercase font-semibold text-accent-dark block mt-0.5">
                     {item.product.category?.name}
                   </span>
                   <p className="text-xs text-primary font-medium mt-1">
@@ -69,12 +69,13 @@ const Cart: React.FC = () => {
               </div>
 
               {/* Action Controls */}
-              <div className="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-8">
+              <div className="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-4 sm:gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-secondary-dark/60">
                 {/* Quantity Editor */}
                 <div className="flex items-center border border-accent/30 rounded-full bg-white px-1">
                   <button
                     onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
                     className="w-8 h-8 flex items-center justify-center text-text-light hover:text-primary font-bold"
+                    aria-label="Decrease quantity"
                   >
                     -
                   </button>
@@ -84,22 +85,23 @@ const Cart: React.FC = () => {
                   <button
                     onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
                     className="w-8 h-8 flex items-center justify-center text-text-light hover:text-primary font-bold"
+                    aria-label="Increase quantity"
                   >
                     +
                   </button>
                 </div>
 
                 {/* Subtotal & Delete */}
-                <div className="flex items-center space-x-6">
-                  <p className="text-sm font-semibold text-primary-dark min-w-[5rem] text-right">
+                <div className="flex items-center space-x-4 sm:space-x-6">
+                  <p className="text-xs sm:text-sm font-semibold text-primary-dark min-w-[4.5rem] sm:min-w-[5rem] text-right">
                     ₱{(item.product.price * item.quantity).toLocaleString('en-PH', { minimumFractionDigits: 2 })}
                   </p>
                   <button
                     onClick={() => removeFromCart(item.product.id)}
-                    className="text-text-light hover:text-danger p-2 transition-colors"
+                    className="text-text-light hover:text-danger p-2 transition-colors rounded-lg"
                     title="Remove item"
                   >
-                    <Trash2 className="w-4.5 h-4.5 stroke-[1.8]" />
+                    <Trash2 className="w-4 h-4 sm:w-4.5 sm:h-4.5 stroke-[1.8]" />
                   </button>
                 </div>
               </div>
@@ -108,12 +110,12 @@ const Cart: React.FC = () => {
         </div>
 
         {/* Cart Summary */}
-        <div className="bg-white border border-secondary-dark rounded-2xl p-6 shadow-soft space-y-6">
-          <h2 className="text-md font-medium text-primary-dark pb-4 border-b border-secondary-dark">
+        <div className="bg-white border border-secondary-dark rounded-2xl p-5 sm:p-6 shadow-soft space-y-6 lg:sticky lg:top-24">
+          <h2 className="text-sm sm:text-md font-medium text-primary-dark pb-3 border-b border-secondary-dark">
             Order Summary
           </h2>
 
-          <div className="space-y-4 text-sm text-text-light font-light">
+          <div className="space-y-3.5 text-xs sm:text-sm text-text-light font-light">
             <div className="flex justify-between">
               <span>Subtotal</span>
               <span className="font-semibold text-primary-dark">₱{subtotal.toLocaleString('en-PH', { minimumFractionDigits: 2 })}</span>
@@ -122,14 +124,14 @@ const Cart: React.FC = () => {
               <span>Delivery</span>
               <span className="text-naturalGreen font-medium">Complimentary</span>
             </div>
-            <div className="border-t border-secondary-dark pt-4 flex justify-between text-base font-semibold text-primary-dark">
+            <div className="border-t border-secondary-dark pt-3.5 flex justify-between text-sm sm:text-base font-semibold text-primary-dark">
               <span>Total</span>
               <span>₱{total.toLocaleString('en-PH', { minimumFractionDigits: 2 })}</span>
             </div>
           </div>
 
           {/* Single-line button for Proceed to Checkout */}
-          <Link to="/checkout" className="btn-primary w-full flex flex-row items-center justify-center space-x-2 whitespace-nowrap">
+          <Link to="/checkout" className="btn-primary w-full flex flex-row items-center justify-center space-x-2 whitespace-nowrap py-3 text-xs sm:text-sm">
             <span>Proceed to Checkout</span>
             <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>

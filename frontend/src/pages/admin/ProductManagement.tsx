@@ -134,24 +134,24 @@ const ProductManagement: React.FC = () => {
       </div>
 
       {/* Search & Filter Toolbar */}
-      <div className="flex flex-col sm:flex-row gap-4 justify-between bg-white border border-secondary-dark rounded-2xl p-4 shadow-soft">
+      <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-between bg-white border border-secondary-dark rounded-2xl p-3.5 sm:p-4 shadow-soft">
         <div className="relative max-w-xs w-full">
           <input
             type="text"
             placeholder="Search flowers..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-xs rounded-full border border-accent/30 bg-warmWhite focus:outline-none focus:ring-1 focus:ring-primary text-darkGray"
+            className="w-full pl-9 pr-4 py-2 text-xs rounded-full border border-accent/30 bg-warmWhite focus:outline-none focus:ring-1 focus:ring-primary text-darkGray shadow-xs"
           />
           <Search className="absolute left-3 top-2.5 w-3.5 h-3.5 text-accent-dark" />
         </div>
 
-        <div className="flex items-center space-x-2.5 self-end sm:self-auto">
-          <SlidersHorizontal className="w-3.5 h-3.5 text-text-light" />
+        <div className="flex items-center space-x-2.5 self-end sm:self-auto w-full sm:w-auto justify-end">
+          <SlidersHorizontal className="w-3.5 h-3.5 text-text-light shrink-0" />
           <select
             value={categoryId}
             onChange={(e) => setCategoryId(e.target.value)}
-            className="text-xs py-2 pl-3 pr-8 rounded-full border border-accent/30 bg-white text-text-light focus:outline-none focus:ring-1 focus:ring-primary"
+            className="text-xs py-2 pl-3 pr-8 rounded-full border border-accent/30 bg-white text-text-light focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
           >
             <option value="All">All Categories</option>
             {categories.map((cat) => (

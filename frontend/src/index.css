@@ -48,3 +48,13 @@
 .form-label {
   @apply block text-sm font-medium text-text-light mb-1.5;
 }
+
+/* Utility to hide scrollbars for clean touch scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+

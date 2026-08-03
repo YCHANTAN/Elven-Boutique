@@ -55,83 +55,83 @@ const Dashboard: React.FC = () => {
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
-      className="space-y-8"
+      className="space-y-6 sm:space-y-8"
     >
       {/* Overview Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6">
+      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4 lg:gap-6">
         {/* Total Sales */}
-        <div className="bg-white border border-secondary-dark rounded-2xl p-5 shadow-soft flex items-center space-x-4">
-          <div className="p-3 bg-naturalGreen/10 text-naturalGreen rounded-xl shrink-0">
-            <span className="text-base font-bold">₱</span>
+        <div className="bg-white border border-secondary-dark rounded-2xl p-3.5 sm:p-5 shadow-soft flex items-center space-x-3 sm:space-x-4">
+          <div className="p-2.5 sm:p-3 bg-naturalGreen/10 text-naturalGreen rounded-xl shrink-0">
+            <span className="text-sm sm:text-base font-bold">₱</span>
           </div>
-          <div>
-            <span className="text-[10px] uppercase font-bold text-accent-dark tracking-wider block">Total Revenue</span>
-            <span className="text-md font-bold text-primary-dark">₱{metrics?.totalSales.toLocaleString('en-PH', { minimumFractionDigits: 2 })}</span>
+          <div className="min-w-0">
+            <span className="text-[9px] sm:text-[10px] uppercase font-bold text-accent-dark tracking-wider block truncate">Total Revenue</span>
+            <span className="text-xs sm:text-md font-bold text-primary-dark block truncate">₱{metrics?.totalSales.toLocaleString('en-PH', { minimumFractionDigits: 2 })}</span>
           </div>
         </div>
 
         {/* Total Orders */}
-        <div className="bg-white border border-secondary-dark rounded-2xl p-5 shadow-soft flex items-center space-x-4">
-          <div className="p-3 bg-primary/10 text-primary-dark rounded-xl shrink-0">
-            <ShoppingBag className="w-5 h-5" />
+        <div className="bg-white border border-secondary-dark rounded-2xl p-3.5 sm:p-5 shadow-soft flex items-center space-x-3 sm:space-x-4">
+          <div className="p-2.5 sm:p-3 bg-primary/10 text-primary-dark rounded-xl shrink-0">
+            <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
-          <div>
-            <span className="text-[10px] uppercase font-bold text-accent-dark tracking-wider block">Total Orders</span>
-            <span className="text-lg font-bold text-primary-dark">{metrics?.totalOrders}</span>
+          <div className="min-w-0">
+            <span className="text-[9px] sm:text-[10px] uppercase font-bold text-accent-dark tracking-wider block truncate">Total Orders</span>
+            <span className="text-sm sm:text-lg font-bold text-primary-dark block">{metrics?.totalOrders}</span>
           </div>
         </div>
 
         {/* Pending Orders */}
-        <div className="bg-white border border-secondary-dark rounded-2xl p-5 shadow-soft flex items-center space-x-4">
-          <div className="p-3 bg-accent/20 text-primary-dark rounded-xl shrink-0">
-            <ClipboardCheck className="w-5 h-5" />
+        <div className="bg-white border border-secondary-dark rounded-2xl p-3.5 sm:p-5 shadow-soft flex items-center space-x-3 sm:space-x-4">
+          <div className="p-2.5 sm:p-3 bg-accent/20 text-primary-dark rounded-xl shrink-0">
+            <ClipboardCheck className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
-          <div>
-            <span className="text-[10px] uppercase font-bold text-accent-dark tracking-wider block">Pending Orders</span>
-            <span className="text-lg font-bold text-primary-dark">{metrics?.pendingOrders}</span>
+          <div className="min-w-0">
+            <span className="text-[9px] sm:text-[10px] uppercase font-bold text-accent-dark tracking-wider block truncate">Pending</span>
+            <span className="text-sm sm:text-lg font-bold text-primary-dark block">{metrics?.pendingOrders}</span>
           </div>
         </div>
 
         {/* Completed Orders */}
-        <div className="bg-white border border-secondary-dark rounded-2xl p-5 shadow-soft flex items-center space-x-4">
-          <div className="p-3 bg-naturalGreen/10 text-naturalGreen rounded-xl shrink-0">
-            <ClipboardCheck className="w-5 h-5" />
+        <div className="bg-white border border-secondary-dark rounded-2xl p-3.5 sm:p-5 shadow-soft flex items-center space-x-3 sm:space-x-4">
+          <div className="p-2.5 sm:p-3 bg-naturalGreen/10 text-naturalGreen rounded-xl shrink-0">
+            <ClipboardCheck className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
-          <div>
-            <span className="text-[10px] uppercase font-bold text-accent-dark tracking-wider block">Completed</span>
-            <span className="text-lg font-bold text-primary-dark">{metrics?.completedOrders}</span>
+          <div className="min-w-0">
+            <span className="text-[9px] sm:text-[10px] uppercase font-bold text-accent-dark tracking-wider block truncate">Completed</span>
+            <span className="text-sm sm:text-lg font-bold text-primary-dark block">{metrics?.completedOrders}</span>
           </div>
         </div>
 
         {/* Total Customers */}
-        <div className="bg-white border border-secondary-dark rounded-2xl p-5 shadow-soft flex items-center space-x-4">
-          <div className="p-3 bg-primary/10 text-primary-dark rounded-xl shrink-0">
-            <Users className="w-5 h-5" />
+        <div className="bg-white border border-secondary-dark rounded-2xl p-3.5 sm:p-5 shadow-soft flex items-center space-x-3 sm:space-x-4">
+          <div className="p-2.5 sm:p-3 bg-primary/10 text-primary-dark rounded-xl shrink-0">
+            <Users className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
-          <div>
-            <span className="text-[10px] uppercase font-bold text-accent-dark tracking-wider block">Customers</span>
-            <span className="text-lg font-bold text-primary-dark">{metrics?.totalCustomers}</span>
+          <div className="min-w-0">
+            <span className="text-[9px] sm:text-[10px] uppercase font-bold text-accent-dark tracking-wider block truncate">Customers</span>
+            <span className="text-sm sm:text-lg font-bold text-primary-dark block">{metrics?.totalCustomers}</span>
           </div>
         </div>
 
         {/* Total Products */}
-        <div className="bg-white border border-secondary-dark rounded-2xl p-5 shadow-soft flex items-center space-x-4">
-          <div className="p-3 bg-secondary-dark text-primary-dark rounded-xl shrink-0">
-            <Flower2 className="w-5 h-5" />
+        <div className="bg-white border border-secondary-dark rounded-2xl p-3.5 sm:p-5 shadow-soft flex items-center space-x-3 sm:space-x-4">
+          <div className="p-2.5 sm:p-3 bg-secondary-dark text-primary-dark rounded-xl shrink-0">
+            <Flower2 className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
-          <div>
-            <span className="text-[10px] uppercase font-bold text-accent-dark tracking-wider block">Total Flowers</span>
-            <span className="text-lg font-bold text-primary-dark">{metrics?.totalProducts}</span>
+          <div className="min-w-0">
+            <span className="text-[9px] sm:text-[10px] uppercase font-bold text-accent-dark tracking-wider block truncate">Total Flowers</span>
+            <span className="text-sm sm:text-lg font-bold text-primary-dark block">{metrics?.totalProducts}</span>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
         {/* Sales Chart Section */}
-        <div className="lg:col-span-2 bg-white border border-secondary-dark rounded-2xl p-6 shadow-soft space-y-6">
-          <div className="flex justify-between items-center pb-4 border-b border-secondary-dark">
-            <h2 className="text-sm font-semibold tracking-wider uppercase text-primary-dark">Weekly Revenue (₱)</h2>
-            <span className="text-xs text-text-light font-medium flex items-center">
+        <div className="lg:col-span-2 bg-white border border-secondary-dark rounded-2xl p-4 sm:p-6 shadow-soft space-y-4 sm:space-y-6">
+          <div className="flex justify-between items-center pb-3 sm:pb-4 border-b border-secondary-dark">
+            <h2 className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-primary-dark">Weekly Revenue (₱)</h2>
+            <span className="text-[11px] sm:text-xs text-text-light font-medium flex items-center">
               Last 7 Days <TrendingUp className="w-3.5 h-3.5 ml-1 text-naturalGreen" />
             </span>
           </div>
@@ -187,7 +187,7 @@ const Dashboard: React.FC = () => {
             </svg>
 
             {/* Labels */}
-            <div className="flex justify-between text-[9px] uppercase tracking-wider font-semibold text-accent-dark px-2.5 pt-4">
+            <div className="flex justify-between text-[9px] uppercase tracking-wider font-semibold text-accent-dark px-2.5 pt-3 sm:pt-4">
               {chartData.map((d, i) => (
                 <span key={i}>
                   {new Date(d.date).toLocaleDateString(undefined, { weekday: 'short' })}
@@ -198,25 +198,25 @@ const Dashboard: React.FC = () => {
         </div>
 
         {/* Recent Orders List */}
-        <div className="bg-white border border-secondary-dark rounded-2xl p-6 shadow-soft space-y-6">
-          <div className="flex justify-between items-center pb-4 border-b border-secondary-dark">
-            <h2 className="text-sm font-semibold tracking-wider uppercase text-primary-dark">Recent Orders</h2>
+        <div className="bg-white border border-secondary-dark rounded-2xl p-4 sm:p-6 shadow-soft space-y-4 sm:space-y-6">
+          <div className="flex justify-between items-center pb-3 sm:pb-4 border-b border-secondary-dark">
+            <h2 className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-primary-dark">Recent Orders</h2>
             <Link to="/admin/orders" className="text-xs font-semibold text-primary hover:text-primary-light flex items-center">
               View All <ArrowUpRight className="w-3.5 h-3.5 ml-0.5" />
             </Link>
           </div>
 
           {recentOrders.length === 0 ? (
-            <p className="text-xs text-text-light text-center py-8 font-light">
+            <p className="text-xs text-text-light text-center py-6 sm:py-8 font-light">
               No orders have been received yet.
             </p>
           ) : (
-            <div className="space-y-4">
+            <div className="space-y-3.5">
               {recentOrders.map((order) => (
                 <div key={order.id} className="flex justify-between items-center text-xs">
                   <div>
                     <span className="font-mono font-bold text-primary block">{order.orderNumber}</span>
-                    <span className="text-text-light font-light">{order.customerName}</span>
+                    <span className="text-text-light font-light truncate max-w-[120px] sm:max-w-xs block">{order.customerName}</span>
                   </div>
                   <div className="text-right">
                     <span className="font-semibold text-primary-dark block">₱{order.total.toLocaleString('en-PH', { minimumFractionDigits: 2 })}</span>
