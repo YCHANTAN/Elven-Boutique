@@ -64,9 +64,9 @@ const ProductDetails: React.FC = () => {
         Back to Shop
       </Link>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16 items-start">
         {/* Product Image */}
-        <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-secondary-dark border border-secondary-dark/60">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-secondary-dark border border-secondary-dark/60 shadow-soft">
           <img
             src={product.image}
             alt={product.name}
@@ -82,15 +82,15 @@ const ProductDetails: React.FC = () => {
         </div>
 
         {/* Product Specs */}
-        <div className="flex flex-col justify-center space-y-6">
+        <div className="flex flex-col justify-center space-y-5 sm:space-y-6">
           <div className="space-y-2">
             <span className="text-xs uppercase tracking-widest font-semibold text-accent-dark">
               {product.category?.name}
             </span>
-            <h1 className="text-3xl font-serif text-primary-dark">
+            <h1 className="text-2xl sm:text-3xl font-serif text-primary-dark">
               {product.name}
             </h1>
-            <p className="text-xl font-medium text-primary">
+            <p className="text-xl sm:text-2xl font-medium text-primary">
               ₱{product.price.toLocaleString('en-PH', { minimumFractionDigits: 2 })}
             </p>
           </div>
@@ -102,7 +102,7 @@ const ProductDetails: React.FC = () => {
           <div className="border-t border-secondary-dark/80 pt-6 space-y-4">
             {/* Stock Availability */}
             <div className="flex items-center space-x-2 text-xs font-semibold text-text-light">
-              <span className={`w-2.5 h-2.5 rounded-full ${remainingStock > 0 ? 'bg-naturalGreen' : 'bg-mutedRed'}`}></span>
+              <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${remainingStock > 0 ? 'bg-naturalGreen' : 'bg-mutedRed'}`}></span>
               <span>
                 {remainingStock > 0
                   ? `In Stock (${remainingStock} available)`
@@ -113,12 +113,13 @@ const ProductDetails: React.FC = () => {
             </div>
 
             {remainingStock > 0 ? (
-              <div className="flex items-center space-x-4">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
                 {/* Quantity Selector */}
-                <div className="flex items-center border border-accent/40 rounded-full bg-white px-2">
+                <div className="flex items-center justify-between sm:justify-center border border-accent/40 rounded-full bg-white px-3 py-1">
                   <button
                     onClick={() => setQuantity(q => Math.max(1, q - 1))}
-                    className="w-8 h-10 flex items-center justify-center text-text-light hover:text-primary font-medium"
+                    className="w-8 h-8 flex items-center justify-center text-text-light hover:text-primary font-medium text-base"
+                    aria-label="Decrease quantity"
                   >
                     -
                   </button>
@@ -127,7 +128,8 @@ const ProductDetails: React.FC = () => {
                   </span>
                   <button
                     onClick={() => setQuantity(q => Math.min(remainingStock, q + 1))}
-                    className="w-8 h-10 flex items-center justify-center text-text-light hover:text-primary font-medium"
+                    className="w-8 h-8 flex items-center justify-center text-text-light hover:text-primary font-medium text-base"
+                    aria-label="Increase quantity"
                   >
                     +
                   </button>
@@ -137,7 +139,7 @@ const ProductDetails: React.FC = () => {
                 <button
                   onClick={handleAddToCart}
                   disabled={isMaxInCart}
-                  className={`btn-primary flex flex-row items-center justify-center space-x-2 flex-grow whitespace-nowrap transition-all ${
+                  className={`btn-primary flex flex-row items-center justify-center space-x-2 flex-grow py-3 whitespace-nowrap transition-all text-xs sm:text-sm ${
                     added ? 'bg-naturalGreen text-white' : ''
                   }`}
                 >
@@ -161,7 +163,7 @@ const ProductDetails: React.FC = () => {
       {related.length > 0 && (
         <section className="mt-20 border-t border-secondary-dark pt-16">
           <h2 className="text-xl font-serif text-primary-dark mb-8">Related Floral Art</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
             {related.map((item) => (
               <div key={item.id} className="premium-card overflow-hidden flex flex-col group">
                 <div className="relative aspect-[4/5] overflow-hidden bg-secondary-dark">
@@ -171,14 +173,14 @@ const ProductDetails: React.FC = () => {
                     className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-350"
                   />
                 </div>
-                <div className="p-4 flex-grow flex flex-col justify-between space-y-3">
+                <div className="p-3 sm:p-4 flex-grow flex flex-col justify-between space-y-2 sm:space-y-3">
                   <div>
                     <h3 className="text-xs font-semibold text-primary-dark line-clamp-1">{item.name}</h3>
                     <p className="text-xs text-primary font-semibold mt-1">₱{item.price.toLocaleString('en-PH', { minimumFractionDigits: 2 })}</p>
                   </div>
                   <Link
                     to={`/products/${item.id}`}
-                    className="w-full text-center py-2 text-[10px] font-bold border border-accent/20 rounded-full hover:border-primary hover:text-primary transition-all flex items-center justify-center"
+                    className="w-full text-center py-1.5 sm:py-2 text-[10px] font-bold border border-accent/20 rounded-full hover:border-primary hover:text-primary transition-all flex items-center justify-center"
                   >
                     <Eye className="w-3.5 h-3.5 mr-1" />
                     View Details
