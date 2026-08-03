@@ -62,7 +62,7 @@ const CustomerLayout: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 sm:h-20">
             {/* Left Section: Mobile Menu Trigger + Brand Logo */}
-            <div className="flex items-center space-x-3">
+            <div className="flex-1 flex items-center space-x-3">
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="p-2 text-primary hover:text-primary-light rounded-xl md:hidden transition-colors"
@@ -83,8 +83,8 @@ const CustomerLayout: React.FC = () => {
               </Link>
             </div>
 
-            {/* Desktop Navigation links */}
-            <nav className="hidden md:flex space-x-8 lg:space-x-10">
+            {/* Desktop Navigation links (Dead-centered) */}
+            <nav className="hidden md:flex items-center justify-center space-x-8 lg:space-x-10 shrink-0">
               <Link
                 to="/"
                 className={`text-sm font-medium transition-colors hover:text-primary ${
@@ -111,8 +111,8 @@ const CustomerLayout: React.FC = () => {
               </Link>
             </nav>
 
-            {/* Action Buttons */}
-            <div className="flex items-center space-x-2 sm:space-x-4">
+            {/* Right Action Buttons */}
+            <div className="flex-1 flex items-center justify-end space-x-2 sm:space-x-4">
               {/* Shopping Cart */}
               <Link id="header-cart-icon" to="/cart" onClick={closeMobileMenu} className="relative p-2 text-primary hover:text-primary-light transition-colors" aria-label="Shopping Cart">
                 <ShoppingCart className="w-5 h-5 stroke-[1.8]" />
