@@ -48,8 +48,7 @@ const CustomerManagement: React.FC = () => {
                 <th className="px-4 sm:px-5 py-4 whitespace-nowrap">Email</th>
                 <th className="px-4 sm:px-5 py-4 whitespace-nowrap">Phone Number</th>
                 <th className="px-4 sm:px-5 py-4 text-center whitespace-nowrap">Orders Placed</th>
-                <th className="px-4 sm:px-5 py-4 whitespace-nowrap">Total Purchases</th>
-                <th className="px-4 sm:px-5 py-4 text-right whitespace-nowrap">Account Type</th>
+                <th className="px-4 sm:px-5 py-4 text-right whitespace-nowrap">Total Purchases</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-secondary-dark/60 text-sm">
@@ -60,18 +59,11 @@ const CustomerManagement: React.FC = () => {
                   <td className="px-4 sm:px-5 py-3.5 font-light text-text-light whitespace-nowrap">{c.phone}</td>
                   <td className="px-4 sm:px-5 py-3.5 text-center font-semibold text-text-light whitespace-nowrap">
                     <span className="inline-block px-2.5 py-0.5 bg-secondary-dark/60 rounded-full text-xs font-semibold">
-                      {c.ordersCount} orders
+                      {c.ordersCount} {c.ordersCount === 1 ? 'order' : 'orders'}
                     </span>
                   </td>
-                  <td className="px-4 sm:px-5 py-3.5 font-semibold text-primary-dark whitespace-nowrap">₱{c.totalPurchases.toLocaleString('en-PH', { minimumFractionDigits: 2 })}</td>
-                  <td className="px-4 sm:px-5 py-3.5 text-right whitespace-nowrap">
-                    <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-wider ${
-                      c.status.includes('Registered')
-                        ? 'bg-naturalGreen/15 text-naturalGreen border border-naturalGreen/30'
-                        : 'bg-text-light/10 text-text-light border border-text-light/20'
-                    }`}>
-                      {c.status}
-                    </span>
+                  <td className="px-4 sm:px-5 py-3.5 text-right font-semibold text-primary-dark whitespace-nowrap">
+                    ₱{c.totalPurchases.toLocaleString('en-PH', { minimumFractionDigits: 2 })}
                   </td>
                 </tr>
               ))}
