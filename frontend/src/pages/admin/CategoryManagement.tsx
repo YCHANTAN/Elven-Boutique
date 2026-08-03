@@ -130,32 +130,32 @@ const CategoryManagement: React.FC = () => {
         </div>
       ) : (
         <div className="bg-white border border-secondary-dark rounded-2xl shadow-soft overflow-x-auto">
-          <table className="w-full text-left border-collapse min-w-[750px]">
+          <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-secondary-dark/40 text-xs uppercase font-bold text-accent-dark border-b border-secondary-dark tracking-wider">
-                <th className="px-8 py-6 w-1/4 min-w-[180px] whitespace-nowrap">Name</th>
-                <th className="px-8 py-6 w-1/2 min-w-[300px] whitespace-nowrap">Description</th>
-                <th className="px-8 py-6 text-center w-1/8 min-w-[150px] whitespace-nowrap">Active Products</th>
-                <th className="px-8 py-6 text-right w-1/8 min-w-[160px] whitespace-nowrap">Actions</th>
+                <th className="px-4 sm:px-5 py-4 w-1/4 whitespace-nowrap">Name</th>
+                <th className="px-4 sm:px-5 py-4 w-1/2">Description</th>
+                <th className="px-4 sm:px-5 py-4 text-center w-1/8 whitespace-nowrap">Active Products</th>
+                <th className="px-4 sm:px-5 py-4 text-right w-1/8 whitespace-nowrap">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-secondary-dark/60 text-sm">
               {categories.map((cat, idx) => (
                 <tr key={cat.id} className={`transition-colors hover:bg-secondary-dark/25 ${idx % 2 === 0 ? 'bg-white' : 'bg-secondary-dark/15'}`}>
-                  <td className="px-8 py-6 font-semibold text-primary-dark whitespace-nowrap">{cat.name}</td>
-                  <td className="px-8 py-6 text-text-light font-light leading-relaxed">
+                  <td className="px-4 sm:px-5 py-3.5 font-semibold text-primary-dark whitespace-nowrap">{cat.name}</td>
+                  <td className="px-4 sm:px-5 py-3.5 text-text-light font-light leading-relaxed">
                     {cat.description || '—'}
                   </td>
-                  <td className="px-8 py-6 text-center font-semibold text-text-light whitespace-nowrap">
-                    <span className="inline-block px-3 py-1 bg-secondary-dark/60 rounded-full text-xs font-semibold">
+                  <td className="px-4 sm:px-5 py-3.5 text-center font-semibold text-text-light whitespace-nowrap">
+                    <span className="inline-block px-2.5 py-0.5 bg-secondary-dark/60 rounded-full text-xs font-semibold">
                       {cat._count?.products || 0} products
                     </span>
                   </td>
-                  <td className="px-8 py-6 text-right whitespace-nowrap">
-                    <div className="inline-flex items-center justify-end space-x-3">
+                  <td className="px-4 sm:px-5 py-3.5 text-right whitespace-nowrap">
+                    <div className="inline-flex items-center justify-end space-x-2">
                       <button
                         onClick={() => openEditModal(cat)}
-                        className="text-primary hover:text-primary-light flex flex-row items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-secondary-dark/40 hover:bg-secondary-dark/80 text-xs font-semibold transition-all shadow-sm"
+                        className="text-primary hover:text-primary-light flex flex-row items-center space-x-1 px-3 py-1.5 rounded-xl bg-secondary-dark/40 hover:bg-secondary-dark/80 text-xs font-semibold transition-all shadow-sm"
                         title="Edit Category"
                       >
                         <Edit2 className="w-3.5 h-3.5 shrink-0" />
@@ -163,7 +163,7 @@ const CategoryManagement: React.FC = () => {
                       </button>
                       <button
                         onClick={() => handleDelete(cat.id)}
-                        className="text-mutedRed hover:text-danger flex flex-row items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-mutedRed/10 hover:bg-mutedRed/20 text-xs font-semibold transition-all shadow-sm"
+                        className="text-mutedRed hover:text-danger flex flex-row items-center space-x-1 px-3 py-1.5 rounded-xl bg-mutedRed/10 hover:bg-mutedRed/20 text-xs font-semibold transition-all shadow-sm"
                         title="Delete Category"
                       >
                         <Trash2 className="w-3.5 h-3.5 shrink-0" />

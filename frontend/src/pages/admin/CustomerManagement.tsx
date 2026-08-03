@@ -41,31 +41,31 @@ const CustomerManagement: React.FC = () => {
         </div>
       ) : (
         <div className="bg-white border border-secondary-dark rounded-2xl shadow-soft overflow-x-auto">
-          <table className="w-full text-left border-collapse min-w-[900px]">
+          <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-secondary-dark/40 text-xs uppercase font-bold text-accent-dark border-b border-secondary-dark tracking-wider">
-                <th className="px-8 py-6 min-w-[200px] whitespace-nowrap">Customer Name</th>
-                <th className="px-8 py-6 min-w-[220px] whitespace-nowrap">Email</th>
-                <th className="px-8 py-6 min-w-[160px] whitespace-nowrap">Phone Number</th>
-                <th className="px-8 py-6 text-center min-w-[140px] whitespace-nowrap">Orders Placed</th>
-                <th className="px-8 py-6 min-w-[160px] whitespace-nowrap">Total Purchases</th>
-                <th className="px-8 py-6 text-right min-w-[160px] whitespace-nowrap">Account Type</th>
+                <th className="px-4 sm:px-5 py-4 whitespace-nowrap">Customer Name</th>
+                <th className="px-4 sm:px-5 py-4 whitespace-nowrap">Email</th>
+                <th className="px-4 sm:px-5 py-4 whitespace-nowrap">Phone Number</th>
+                <th className="px-4 sm:px-5 py-4 text-center whitespace-nowrap">Orders Placed</th>
+                <th className="px-4 sm:px-5 py-4 whitespace-nowrap">Total Purchases</th>
+                <th className="px-4 sm:px-5 py-4 text-right whitespace-nowrap">Account Type</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-secondary-dark/60 text-sm">
               {customers.map((c, idx) => (
                 <tr key={c.email} className={`transition-colors hover:bg-secondary-dark/25 ${idx % 2 === 0 ? 'bg-white' : 'bg-secondary-dark/15'}`}>
-                  <td className="px-8 py-6 font-semibold text-primary-dark whitespace-nowrap">{c.name}</td>
-                  <td className="px-8 py-6 font-light text-text-light whitespace-nowrap">{c.email}</td>
-                  <td className="px-8 py-6 font-light text-text-light whitespace-nowrap">{c.phone}</td>
-                  <td className="px-8 py-6 text-center font-semibold text-text-light whitespace-nowrap">
-                    <span className="inline-block px-3 py-1 bg-secondary-dark/60 rounded-full text-xs font-semibold">
+                  <td className="px-4 sm:px-5 py-3.5 font-semibold text-primary-dark whitespace-nowrap">{c.name}</td>
+                  <td className="px-4 sm:px-5 py-3.5 font-light text-text-light whitespace-nowrap">{c.email}</td>
+                  <td className="px-4 sm:px-5 py-3.5 font-light text-text-light whitespace-nowrap">{c.phone}</td>
+                  <td className="px-4 sm:px-5 py-3.5 text-center font-semibold text-text-light whitespace-nowrap">
+                    <span className="inline-block px-2.5 py-0.5 bg-secondary-dark/60 rounded-full text-xs font-semibold">
                       {c.ordersCount} orders
                     </span>
                   </td>
-                  <td className="px-8 py-6 font-semibold text-primary-dark whitespace-nowrap">₱{c.totalPurchases.toLocaleString('en-PH', { minimumFractionDigits: 2 })}</td>
-                  <td className="px-8 py-6 text-right whitespace-nowrap">
-                    <span className={`inline-block px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider ${
+                  <td className="px-4 sm:px-5 py-3.5 font-semibold text-primary-dark whitespace-nowrap">₱{c.totalPurchases.toLocaleString('en-PH', { minimumFractionDigits: 2 })}</td>
+                  <td className="px-4 sm:px-5 py-3.5 text-right whitespace-nowrap">
+                    <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-wider ${
                       c.status.includes('Registered')
                         ? 'bg-naturalGreen/15 text-naturalGreen border border-naturalGreen/30'
                         : 'bg-text-light/10 text-text-light border border-text-light/20'

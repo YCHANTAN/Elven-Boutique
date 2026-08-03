@@ -175,41 +175,41 @@ const ProductManagement: React.FC = () => {
         </div>
       ) : (
         <div className="bg-white border border-secondary-dark rounded-2xl shadow-soft overflow-x-auto">
-          <table className="w-full text-left border-collapse min-w-[900px]">
+          <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-secondary-dark/40 text-xs uppercase font-bold text-accent-dark border-b border-secondary-dark tracking-wider">
-                <th className="px-8 py-6 min-w-[80px]">Image</th>
-                <th className="px-8 py-6 min-w-[220px]">Name</th>
-                <th className="px-8 py-6 min-w-[150px] whitespace-nowrap">Category</th>
-                <th className="px-8 py-6 min-w-[120px] whitespace-nowrap">Price</th>
-                <th className="px-8 py-6 min-w-[100px] whitespace-nowrap">Stock</th>
-                <th className="px-8 py-6 min-w-[140px] whitespace-nowrap">Status</th>
-                <th className="px-8 py-6 text-right min-w-[160px] whitespace-nowrap">Actions</th>
+                <th className="px-4 sm:px-5 py-4 w-16">Image</th>
+                <th className="px-4 sm:px-5 py-4">Name</th>
+                <th className="px-4 sm:px-5 py-4 whitespace-nowrap">Category</th>
+                <th className="px-4 sm:px-5 py-4 whitespace-nowrap">Price</th>
+                <th className="px-4 sm:px-5 py-4 whitespace-nowrap">Stock</th>
+                <th className="px-4 sm:px-5 py-4 whitespace-nowrap">Status</th>
+                <th className="px-4 sm:px-5 py-4 text-right whitespace-nowrap">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-secondary-dark/60 text-sm">
               {products.map((prod, idx) => (
                 <tr key={prod.id} className={`transition-colors hover:bg-secondary-dark/25 ${idx % 2 === 0 ? 'bg-white' : 'bg-secondary-dark/15'}`}>
-                  <td className="px-8 py-5.5">
-                    <div className="w-12 h-14 bg-secondary-dark border rounded-xl overflow-hidden shadow-sm">
+                  <td className="px-4 sm:px-5 py-3.5">
+                    <div className="w-10 h-12 bg-secondary-dark border rounded-xl overflow-hidden shadow-sm">
                       <img src={prod.image} alt={prod.name} className="w-full h-full object-cover" />
                     </div>
                   </td>
-                  <td className="px-8 py-5.5">
+                  <td className="px-4 sm:px-5 py-3.5">
                     <div className="font-semibold text-primary-dark leading-tight">{prod.name}</div>
-                    <span className="text-xs text-text-light font-light max-w-xs block truncate mt-1">
+                    <span className="text-xs text-text-light font-light max-w-xs block truncate mt-0.5">
                       {prod.description}
                     </span>
                   </td>
-                  <td className="px-8 py-5.5 text-text-light font-medium whitespace-nowrap">{prod.category?.name || '—'}</td>
-                  <td className="px-8 py-5.5 font-semibold text-primary-dark whitespace-nowrap">₱{prod.price.toLocaleString('en-PH', { minimumFractionDigits: 2 })}</td>
-                  <td className="px-8 py-5.5 font-semibold text-text-light whitespace-nowrap">
-                    <span className="inline-block px-3 py-1 bg-secondary-dark/60 rounded-full text-xs font-semibold">
+                  <td className="px-4 sm:px-5 py-3.5 text-text-light font-medium whitespace-nowrap">{prod.category?.name || '—'}</td>
+                  <td className="px-4 sm:px-5 py-3.5 font-semibold text-primary-dark whitespace-nowrap">₱{prod.price.toLocaleString('en-PH', { minimumFractionDigits: 2 })}</td>
+                  <td className="px-4 sm:px-5 py-3.5 font-semibold text-text-light whitespace-nowrap">
+                    <span className="inline-block px-2.5 py-0.5 bg-secondary-dark/60 rounded-full text-xs font-semibold">
                       {prod.stock} left
                     </span>
                   </td>
-                  <td className="px-8 py-5.5 whitespace-nowrap">
-                    <span className={`inline-block px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider ${
+                  <td className="px-4 sm:px-5 py-3.5 whitespace-nowrap">
+                    <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-wider ${
                       prod.status === 'ACTIVE'
                         ? 'bg-naturalGreen/15 text-naturalGreen border border-naturalGreen/30'
                         : prod.status === 'OUT_OF_STOCK'
@@ -219,11 +219,11 @@ const ProductManagement: React.FC = () => {
                       {prod.status.replace(/_/g, ' ')}
                     </span>
                   </td>
-                  <td className="px-8 py-5.5 text-right whitespace-nowrap">
-                    <div className="inline-flex items-center justify-end space-x-3">
+                  <td className="px-4 sm:px-5 py-3.5 text-right whitespace-nowrap">
+                    <div className="inline-flex items-center justify-end space-x-2">
                       <button
                         onClick={() => openEditModal(prod)}
-                        className="text-primary hover:text-primary-light flex flex-row items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-secondary-dark/40 hover:bg-secondary-dark/80 text-xs font-semibold transition-all shadow-sm"
+                        className="text-primary hover:text-primary-light flex flex-row items-center space-x-1 px-3 py-1.5 rounded-xl bg-secondary-dark/40 hover:bg-secondary-dark/80 text-xs font-semibold transition-all shadow-sm"
                         title="Edit Product"
                       >
                         <Edit2 className="w-3.5 h-3.5 shrink-0" />
@@ -231,7 +231,7 @@ const ProductManagement: React.FC = () => {
                       </button>
                       <button
                         onClick={() => handleDelete(prod.id)}
-                        className="text-mutedRed hover:text-danger flex flex-row items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-mutedRed/10 hover:bg-mutedRed/20 text-xs font-semibold transition-all shadow-sm"
+                        className="text-mutedRed hover:text-danger flex flex-row items-center space-x-1 px-3 py-1.5 rounded-xl bg-mutedRed/10 hover:bg-mutedRed/20 text-xs font-semibold transition-all shadow-sm"
                         title="Delete Product"
                       >
                         <Trash2 className="w-3.5 h-3.5 shrink-0" />

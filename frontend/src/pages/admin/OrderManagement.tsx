@@ -72,42 +72,42 @@ const OrderManagement: React.FC = () => {
         </div>
       ) : (
         <div className="bg-white border border-secondary-dark rounded-2xl shadow-soft overflow-x-auto">
-          <table className="w-full text-left border-collapse min-w-[950px]">
+          <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-secondary-dark/40 text-xs uppercase font-bold text-accent-dark border-b border-secondary-dark tracking-wider">
-                <th className="px-8 py-6 min-w-[160px] whitespace-nowrap">Order Number</th>
-                <th className="px-8 py-6 min-w-[200px] whitespace-nowrap">Customer</th>
-                <th className="px-8 py-6 min-w-[140px] whitespace-nowrap">Order Date</th>
-                <th className="px-8 py-6 min-w-[140px] whitespace-nowrap">Total Amount</th>
-                <th className="px-8 py-6 min-w-[160px] whitespace-nowrap">Payment Method</th>
-                <th className="px-8 py-6 min-w-[170px] whitespace-nowrap">Status</th>
-                <th className="px-8 py-6 text-right min-w-[120px] whitespace-nowrap">Inspect</th>
+                <th className="px-4 sm:px-5 py-4 whitespace-nowrap">Order Number</th>
+                <th className="px-4 sm:px-5 py-4 whitespace-nowrap">Customer</th>
+                <th className="px-4 sm:px-5 py-4 whitespace-nowrap">Order Date</th>
+                <th className="px-4 sm:px-5 py-4 whitespace-nowrap">Total Amount</th>
+                <th className="px-4 sm:px-5 py-4 whitespace-nowrap">Payment Method</th>
+                <th className="px-4 sm:px-5 py-4 whitespace-nowrap">Status</th>
+                <th className="px-4 sm:px-5 py-4 text-right whitespace-nowrap">Inspect</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-secondary-dark/60 text-sm">
               {orders.map((order, idx) => (
                 <tr key={order.id} className={`transition-colors hover:bg-secondary-dark/25 ${idx % 2 === 0 ? 'bg-white' : 'bg-secondary-dark/15'}`}>
-                  <td className="px-8 py-6 font-mono font-bold text-primary whitespace-nowrap">{order.orderNumber}</td>
-                  <td className="px-8 py-6 whitespace-nowrap">
+                  <td className="px-4 sm:px-5 py-3.5 font-mono font-bold text-primary whitespace-nowrap">{order.orderNumber}</td>
+                  <td className="px-4 sm:px-5 py-3.5 whitespace-nowrap">
                     <div className="font-semibold text-primary-dark">{order.customerName}</div>
                     <span className="text-xs text-text-light font-light">{order.customerEmail}</span>
                   </td>
-                  <td className="px-8 py-6 font-light text-text-light whitespace-nowrap">
+                  <td className="px-4 sm:px-5 py-3.5 font-light text-text-light whitespace-nowrap">
                     {new Date(order.createdAt).toLocaleDateString(undefined, {
                       year: 'numeric',
                       month: 'short',
                       day: 'numeric',
                     })}
                   </td>
-                  <td className="px-8 py-6 font-semibold text-primary-dark whitespace-nowrap">₱{order.total.toLocaleString('en-PH', { minimumFractionDigits: 2 })}</td>
-                  <td className="px-8 py-6 text-xs font-semibold text-text-light uppercase tracking-wider whitespace-nowrap">
+                  <td className="px-4 sm:px-5 py-3.5 font-semibold text-primary-dark whitespace-nowrap">₱{order.total.toLocaleString('en-PH', { minimumFractionDigits: 2 })}</td>
+                  <td className="px-4 sm:px-5 py-3.5 text-xs font-semibold text-text-light uppercase tracking-wider whitespace-nowrap">
                     {order.paymentMethod.replace(/_/g, ' ')}
                   </td>
-                  <td className="px-8 py-6 whitespace-nowrap">
+                  <td className="px-4 sm:px-5 py-3.5 whitespace-nowrap">
                     <select
                       value={order.status}
                       onChange={(e) => handleStatusChange(order.id, e.target.value as OrderStatus)}
-                      className={`text-xs py-2 pl-3.5 pr-8 rounded-full border bg-white font-semibold transition-all focus:outline-none shadow-sm cursor-pointer ${
+                      className={`text-xs py-1.5 pl-3 pr-7 rounded-full border bg-white font-semibold transition-all focus:outline-none shadow-sm cursor-pointer ${
                         order.status === 'COMPLETED'
                           ? 'border-naturalGreen/40 text-naturalGreen'
                           : order.status === 'CANCELLED'
@@ -122,10 +122,10 @@ const OrderManagement: React.FC = () => {
                       ))}
                     </select>
                   </td>
-                  <td className="px-8 py-6 text-right whitespace-nowrap">
+                  <td className="px-4 sm:px-5 py-3.5 text-right whitespace-nowrap">
                     <button
                       onClick={() => openDetailsModal(order)}
-                      className="text-primary hover:text-primary-light flex flex-row items-center justify-end space-x-1.5 px-3.5 py-2 rounded-xl bg-secondary-dark/40 hover:bg-secondary-dark/80 text-xs font-semibold transition-all shadow-sm ml-auto"
+                      className="text-primary hover:text-primary-light flex flex-row items-center justify-end space-x-1 px-3 py-1.5 rounded-xl bg-secondary-dark/40 hover:bg-secondary-dark/80 text-xs font-semibold transition-all shadow-sm ml-auto"
                       title="Inspect Order Details"
                     >
                       <Eye className="w-3.5 h-3.5 shrink-0" />
