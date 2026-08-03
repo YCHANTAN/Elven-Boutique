@@ -58,7 +58,7 @@ async function main() {
       price: 2499.00,
       stock: 15,
       status: ProductStatus.ACTIVE,
-      image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80',
+      image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFAxVJUOB7AOkEcwOdMD1f3hzbbcU41mwUd-wTIA75LAfOpydKnQUKvKI&s=10',
       categoryId: getCatId('Roses'),
     },
     {
@@ -76,7 +76,7 @@ async function main() {
       price: 1899.00,
       stock: 10,
       status: ProductStatus.ACTIVE,
-      image: 'https://images.unsplash.com/photo-1508615070457-7baeba4003ab?auto=format&fit=crop&w=600&q=80',
+      image: 'https://thumbs.dreamstime.com/b/bunch-white-lilies-2072729.jpg',
       categoryId: getCatId('Lilies'),
     },
     {
@@ -145,9 +145,17 @@ async function main() {
   ];
 
   for (const prod of productsData) {
-    await prisma.product.create({
-      data: prod,
-    });
+    const existing = await prisma.product.findFirst({ where: { name: prod.name } });
+    if (existing) {
+      await prisma.product.update({
+        where: { id: existing.id },
+        data: { image: prod.image, description: prod.description, price: prod.price },
+      });
+    } else {
+      await prisma.product.create({
+        data: prod,
+      });
+    }
   }
   console.log(`Seeded ${productsData.length} products.`);
 
