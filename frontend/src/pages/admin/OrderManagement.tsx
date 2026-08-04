@@ -3,9 +3,11 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { ClipboardList, Eye, CheckCircle2, X } from 'lucide-react';
 import API from '../../services/api';
 import { Order, OrderStatus } from '../../types';
+import { useToast } from '../../context/ToastContext';
 
 const OrderManagement: React.FC = () => {
   const queryClient = useQueryClient();
+  const { toast } = useToast();
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
 
   // Fetch Orders
@@ -25,13 +27,14 @@ const OrderManagement: React.FC = () => {
     onSuccess: (data: any) => {
       queryClient.invalidateQueries({ queryKey: ['adminOrders'] });
       queryClient.invalidateQueries({ queryKey: ['adminMetrics'] }); // Invalidate dashboard metrics as well!
+      toast.success('Order Status Updated', `Order ${data.data.orderNumber} is now ${data.data.status}`);
       // Update selected order details view if it's currently open
       if (selectedOrder && selectedOrder.id === data.data.id) {
         setSelectedOrder((prev) => (prev ? { ...prev, status: data.data.status } : null));
       }
     },
     onError: (err: any) => {
-      alert(err.message || 'Failed to update order status');
+      toast.error('Update Failed', err.message || 'Failed to update order status');
     }
   });
 

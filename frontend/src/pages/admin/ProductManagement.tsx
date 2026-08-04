@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { Plus, Edit2, Trash2, X, Search, SlidersHorizontal, Image } from 'lucide-react';
 import API from '../../services/api';
 import { Product, Category, ProductStatus } from '../../types';
+import { useToast } from '../../context/ToastContext';
 
 const productSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -21,9 +22,10 @@ type ProductFormValues = z.infer<typeof productSchema>;
 
 const ProductManagement: React.FC = () => {
   const queryClient = useQueryClient();
+  const { success, error, confirmModal } = useToast();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
-  
+
   // Filtering & Search
   const [search, setSearch] = useState('');
   const [categoryId, setCategoryId] = useState('All');
@@ -92,10 +94,18 @@ const ProductManagement: React.FC = () => {
         return API.post('/products', values);
       }
     },
-    onSuccess: () => {
+    onSuccess: (res: any) => {
       queryClient.invalidateQueries({ queryKey: ['adminProducts'] });
       setIsModalOpen(false);
       reset();
+      if (editingProduct) {
+        success('Product Updated', `"${res.data.name}" has been updated.`);
+      } else {
+        success('Product Created', `"${res.data.name}" added to inventory.`);
+      }
+    },
+    onError: (err: any) => {
+      error('Save Failed', err.message || 'Failed to save product');
     },
   });
 
@@ -106,13 +116,23 @@ const ProductManagement: React.FC = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['adminProducts'] });
+      success('Product Deleted', 'Product has been removed from active inventory.');
+    },
+    onError: (err: any) => {
+      error('Delete Failed', err.message || 'Failed to delete product');
     },
   });
 
-  const handleDelete = (id: number) => {
-    if (window.confirm('Are you sure you want to delete this product? This will soft-delete the flower.')) {
-      deleteMutation.mutate(id);
-    }
+  const handleDelete = (prod: Product) => {
+    confirmModal({
+      title: `Delete Flower "${prod.name}"?`,
+      description: `Are you sure you want to remove this arrangement? It will be soft-deleted from active store inventory.`,
+      confirmText: 'Delete Flower',
+      cancelText: 'Cancel',
+      variant: 'danger',
+      icon: 'trash',
+      onConfirm: () => deleteMutation.mutate(prod.id),
+    });
   };
 
   const onSubmit = (values: ProductFormValues) => {
@@ -230,7 +250,7 @@ const ProductManagement: React.FC = () => {
                         <span>Edit</span>
                       </button>
                       <button
-                        onClick={() => handleDelete(prod.id)}
+                        onClick={() => handleDelete(prod)}
                         className="text-mutedRed hover:text-danger flex flex-row items-center space-x-1 px-3 py-1.5 rounded-xl bg-mutedRed/10 hover:bg-mutedRed/20 text-xs font-semibold transition-all shadow-sm"
                         title="Delete Product"
                       >

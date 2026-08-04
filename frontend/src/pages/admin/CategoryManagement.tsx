@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { Plus, Edit2, Trash2, X, AlertTriangle } from 'lucide-react';
 import API from '../../services/api';
 import { Category } from '../../types';
+import { useToast } from '../../context/ToastContext';
 
 const categorySchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -16,6 +17,7 @@ type CategoryFormValues = z.infer<typeof categorySchema>;
 
 const CategoryManagement: React.FC = () => {
   const queryClient = useQueryClient();
+  const { success, error: toastError, confirmModal } = useToast();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -35,16 +37,16 @@ const CategoryManagement: React.FC = () => {
 
   const openAddModal = () => {
     setEditingCategory(null);
-    reset({ name: '', description: '' });
     setErrorMsg(null);
+    reset({ name: '', description: '' });
     setIsModalOpen(true);
   };
 
   const openEditModal = (cat: Category) => {
     setEditingCategory(cat);
+    setErrorMsg(null);
     setValue('name', cat.name);
     setValue('description', cat.description || '');
-    setErrorMsg(null);
     setIsModalOpen(true);
   };
 
@@ -57,13 +59,19 @@ const CategoryManagement: React.FC = () => {
         return API.post('/categories', values);
       }
     },
-    onSuccess: () => {
+    onSuccess: (res: any) => {
       queryClient.invalidateQueries({ queryKey: ['adminCategories'] });
       setIsModalOpen(false);
       reset();
+      if (editingCategory) {
+        success('Category Saved', `"${res.data.name}" updated successfully.`);
+      } else {
+        success('Category Added', `"${res.data.name}" created.`);
+      }
     },
-    onError: (error: any) => {
-      setErrorMsg(error.message || 'Failed to save category');
+    onError: (err: any) => {
+      setErrorMsg(err.message || 'Failed to save category');
+      toastError('Save Failed', err.message || 'Failed to save category');
     },
   });
 
@@ -75,16 +83,24 @@ const CategoryManagement: React.FC = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['adminCategories'] });
       setErrorMsg(null);
+      success('Category Deleted', 'Category removed successfully.');
     },
-    onError: (error: any) => {
-      setErrorMsg(error.message || 'Failed to delete category');
+    onError: (err: any) => {
+      setErrorMsg(err.message || 'Failed to delete category');
+      toastError('Delete Failed', err.message || 'Failed to delete category');
     },
   });
 
-  const handleDelete = (id: number) => {
-    if (window.confirm('Are you sure you want to delete this category? This action cannot be undone.')) {
-      deleteMutation.mutate(id);
-    }
+  const handleDelete = (cat: Category) => {
+    confirmModal({
+      title: `Delete Category "${cat.name}"?`,
+      description: `Are you sure you want to delete this category? This action cannot be undone.`,
+      confirmText: 'Delete Category',
+      cancelText: 'Cancel',
+      variant: 'danger',
+      icon: 'trash',
+      onConfirm: () => deleteMutation.mutate(cat.id),
+    });
   };
 
   const onSubmit = (values: CategoryFormValues) => {
@@ -108,11 +124,11 @@ const CategoryManagement: React.FC = () => {
       {errorMsg && (
         <div className="bg-danger/10 border border-danger/20 text-danger p-5 rounded-2xl flex items-start space-x-4">
           <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
-          <div className="text-xs font-medium leading-relaxed flex-grow">
-            <span className="font-semibold block mb-0.5">Operation Warning</span>
-            {errorMsg}
+          <div className="flex-1">
+            <h4 className="text-sm font-semibold">Action Failed</h4>
+            <p className="text-xs mt-1 leading-relaxed">{errorMsg}</p>
           </div>
-          <button onClick={() => setErrorMsg(null)} className="text-text-light hover:text-danger p-1">
+          <button onClick={() => setErrorMsg(null)} className="text-danger/60 hover:text-danger">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -120,23 +136,23 @@ const CategoryManagement: React.FC = () => {
 
       {/* Categories Table */}
       {isLoading ? (
-        <div className="text-center py-16">
-          <div className="w-8 h-8 border-3 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
-          <p className="text-xs text-text-light font-medium">Loading categories...</p>
+        <div className="text-center py-12">
+          <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
+          <p className="text-xs text-text-light">Loading store categories...</p>
         </div>
       ) : categories.length === 0 ? (
-        <div className="text-center py-16 px-8 bg-white rounded-2xl border border-secondary-dark font-light text-text-light">
-          No categories found. Click 'Add Category' to create your first flower collection.
+        <div className="text-center py-12 bg-white rounded-2xl border border-secondary-dark font-light text-text-light">
+          No categories created yet.
         </div>
       ) : (
         <div className="bg-white border border-secondary-dark rounded-2xl shadow-soft overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-secondary-dark/40 text-xs uppercase font-bold text-accent-dark border-b border-secondary-dark tracking-wider">
-                <th className="px-4 sm:px-5 py-4 w-1/4 whitespace-nowrap">Name</th>
-                <th className="px-4 sm:px-5 py-4 w-1/2">Description</th>
-                <th className="px-4 sm:px-5 py-4 text-center w-1/8 whitespace-nowrap">Active Products</th>
-                <th className="px-4 sm:px-5 py-4 text-right w-1/8 whitespace-nowrap">Actions</th>
+                <th className="px-4 sm:px-5 py-4 whitespace-nowrap">Category Name</th>
+                <th className="px-4 sm:px-5 py-4 whitespace-nowrap">Description</th>
+                <th className="px-4 sm:px-5 py-4 text-center whitespace-nowrap">Total Products</th>
+                <th className="px-4 sm:px-5 py-4 text-right whitespace-nowrap">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-secondary-dark/60 text-sm">
@@ -162,7 +178,7 @@ const CategoryManagement: React.FC = () => {
                         <span>Edit</span>
                       </button>
                       <button
-                        onClick={() => handleDelete(cat.id)}
+                        onClick={() => handleDelete(cat)}
                         className="text-mutedRed hover:text-danger flex flex-row items-center space-x-1 px-3 py-1.5 rounded-xl bg-mutedRed/10 hover:bg-mutedRed/20 text-xs font-semibold transition-all shadow-sm"
                         title="Delete Category"
                       >
