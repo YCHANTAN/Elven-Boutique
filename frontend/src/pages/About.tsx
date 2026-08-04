@@ -14,10 +14,12 @@ const About: React.FC = () => {
       {/* Story Banner */}
       <section className="bg-secondary-dark/60 py-12 sm:py-20 px-4 sm:px-6 text-center border-b border-secondary-dark">
         <div className="max-w-2xl mx-auto space-y-3 sm:space-y-4">
-          <span className="text-[10px] sm:text-xs uppercase tracking-widest text-primary font-semibold">Our Philosophy</span>
-          <h1 className="text-2xl sm:text-4xl font-serif text-primary-dark">Botanical Artistry</h1>
+          <span className="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-primary font-medium">
+            BOUTIQUE FLOWER SHOP & FLORAL STUDIO
+          </span>
+          <h1 className="text-2xl sm:text-4xl font-serif text-primary-dark">Botanical Artistry & Fresh Cut Flowers</h1>
           <p className="text-xs sm:text-sm text-text-light font-light leading-relaxed max-w-lg mx-auto">
-            We believe flowers have a voice of their own. Our mission is to combine natural forest beauty with sophisticated modern designs.
+            We believe flowers have a voice of their own. Our mission is to combine natural floral beauty with sophisticated modern arrangements.
           </p>
         </div>
       </section>
@@ -27,17 +29,17 @@ const About: React.FC = () => {
         <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-soft bg-secondary-dark border border-secondary-dark/80">
           <img
             src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=600&q=80"
-            alt="Boutique greenhouse"
+            alt="Boutique flower shop"
             className="w-full h-full object-cover"
           />
         </div>
         <div className="space-y-5 sm:space-y-6">
-          <h2 className="text-xl sm:text-2xl font-serif text-primary-dark">A Sanctuary for Nature Lovers</h2>
+          <h2 className="text-xl sm:text-2xl font-serif text-primary-dark">An Authentic Boutique Flower Shop</h2>
           <p className="text-xs sm:text-sm text-text-light font-light leading-relaxed">
-            Founded in 2026, Elven Boutique is a specialized floral studio in the heart of Valoria. We work with local organic growers to bring you the freshest, healthiest stems, choosing unique wild forest varieties over standardized commercial ones.
+            Founded in 2026, Elven Boutique is a specialized flower shop and floral studio located in the city's botanical district. We work directly with local organic flower nurseries to bring you the freshest, healthiest stems, choosing vibrant seasonal blooms and artisan garden varieties over mass-produced factory ones.
           </p>
           <p className="text-xs sm:text-sm text-text-light font-light leading-relaxed">
-            Each arrangement is custom crafted by our master florists, ensuring no two bouquets are exactly identical. We wrap our arrangements in biodegradable premium fabrics and deliver them in chilled compartments to maintain their field-fresh vitality.
+            Each arrangement is custom crafted by our master florists, ensuring no two bouquets are exactly identical. We wrap our arrangements in biodegradable premium fabrics and deliver them field-fresh to your home or recipient.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 pt-2 sm:pt-4">

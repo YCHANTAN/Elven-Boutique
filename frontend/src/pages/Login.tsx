@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 import { KeyRound, Mail, ArrowRight } from 'lucide-react';
 import logo from '../assets/Elven-Boutique-Logo.png';
 
@@ -17,6 +18,7 @@ type LoginFormValues = z.infer<typeof loginSchema>;
 
 const Login: React.FC = () => {
   const { login } = useAuth();
+  const { success, error: toastError } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
   const [error, setError] = useState<string | null>(null);
@@ -37,10 +39,13 @@ const Login: React.FC = () => {
     setError(null);
     try {
       await login(values.email, values.password);
+      success('Welcome Back!', 'Logged in successfully to Elven Boutique.');
       navigate(from, { replace: true });
     } catch (err: any) {
       console.error(err);
-      setError(err.message || 'Invalid credentials. Please try again.');
+      const errMsg = err.message || 'Invalid credentials. Please try again.';
+      setError(errMsg);
+      toastError('Authentication Failed', errMsg);
     } finally {
       setSubmitting(false);
     }

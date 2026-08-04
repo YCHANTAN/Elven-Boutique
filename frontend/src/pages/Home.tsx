@@ -1,16 +1,19 @@
 import React, { useState, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Search, ShoppingCart, Eye, SlidersHorizontal, Check } from 'lucide-react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import API from '../services/api';
 import { Product, Category } from '../types';
 import { useCart } from '../context/CartContext';
+import { useToast } from '../context/ToastContext';
 import logo from '../assets/Elven-Boutique-Logo.png';
 
 const Home: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
   const { addToCart, getItemInCartQty } = useCart();
+  const { showSnackbar } = useToast();
   const shopSectionRef = useRef<HTMLDivElement>(null);
   const [addedMap, setAddedMap] = useState<{ [key: number]: boolean }>({});
   
@@ -22,6 +25,7 @@ const Home: React.FC = () => {
 
   const handleAddProduct = (product: Product, e: React.MouseEvent) => {
     addToCart(product, 1, e);
+    showSnackbar(`Added "${product.name}" to bouquet cart`, 'View Cart', () => navigate('/cart'));
     setAddedMap((prev) => ({ ...prev, [product.id]: true }));
     setTimeout(() => {
       setAddedMap((prev) => ({ ...prev, [product.id]: false }));
@@ -108,35 +112,39 @@ const Home: React.FC = () => {
       className="pb-16"
     >
       {/* Hero Banner */}
-      <section className="relative bg-secondary-dark py-12 sm:py-16 md:py-20 px-4 sm:px-8 text-center overflow-hidden border-b border-secondary-dark/60">
+      <section className="relative bg-secondary-dark/60 py-14 sm:py-20 md:py-24 px-4 sm:px-8 text-center overflow-hidden border-b border-secondary-dark/60">
         <motion.div 
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
           className="max-w-3xl mx-auto relative z-10 space-y-4 sm:space-y-6 flex flex-col items-center"
         >
-          <img src={logo} alt="Elven Boutique Logo" className="w-12 h-12 sm:w-16 sm:h-16 object-contain bg-white rounded-full p-2 shadow-soft border border-secondary-dark/60 mb-1" />
-          <span className="text-[10px] sm:text-xs uppercase tracking-widest text-primary font-semibold">
-            ESTABLISHED 2026
+          <img src={logo} alt="Elven Boutique Logo" className="w-12 h-12 sm:w-14 sm:h-14 object-contain bg-white rounded-full p-2 shadow-xs border border-secondary-dark/60 mb-1" />
+          
+          <span className="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-primary font-medium">
+            FINE FLOWER SHOP & FLORAL STUDIO
           </span>
+
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif tracking-normal text-primary-dark leading-tight">
-            Natural Wonder for Your Space
+            Artisanal Fresh Flowers & Bouquets
           </h1>
-          <p className="text-sm sm:text-md text-text-light font-light leading-relaxed max-w-2xl mx-auto px-2">
-            Experience our premium, hand-picked seasonal flowers. Elegantly arranged, sustainably sourced, and delivered directly to your doorstep.
+
+          <p className="text-sm sm:text-base text-text-light font-light leading-relaxed max-w-xl mx-auto px-2">
+            Seasonal cut flowers, handcrafted arrangements, and organic plants — thoughtfully curated and delivered fresh to your door.
           </p>
+
           <div className="pt-2">
             <button 
               onClick={handleExploreCollections}
-              className="btn-primary py-3 px-8 text-xs sm:text-sm"
+              className="btn-primary py-3 px-8 text-xs sm:text-sm tracking-wider"
             >
               Explore Collections
             </button>
           </div>
         </motion.div>
         {/* Subtle background decoration */}
-        <div className="absolute top-0 left-0 w-48 sm:w-64 h-48 sm:h-64 bg-accent/10 rounded-full blur-3xl -translate-x-12 -translate-y-12"></div>
-        <div className="absolute bottom-0 right-0 w-64 sm:w-80 h-64 sm:h-80 bg-primary/5 rounded-full blur-3xl translate-x-20 translate-y-20"></div>
+        <div className="absolute top-0 left-0 w-64 h-64 bg-accent/10 rounded-full blur-3xl -translate-x-16 -translate-y-16"></div>
+        <div className="absolute bottom-0 right-0 w-80 h-80 bg-primary/5 rounded-full blur-3xl translate-x-20 translate-y-20"></div>
       </section>
 
       {/* Main Shop Section */}

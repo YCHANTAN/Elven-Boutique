@@ -52,11 +52,16 @@ const AdminLayout: React.FC = () => {
             <img
               src={logo}
               alt="Elven Boutique Logo"
-              className="w-8 h-8 sm:w-9 sm:h-9 object-contain bg-white p-1.5 rounded-full shadow-sm border border-white/30 transition-transform duration-300 group-hover:scale-105"
+              className="w-8 h-8 sm:w-9 sm:h-9 object-contain bg-white p-1.5 rounded-full shadow-xs border border-white/30 transition-transform duration-300 group-hover:scale-105"
             />
-            <span className="text-sm sm:text-md font-medium tracking-widest text-white font-serif">
-              ELVEN ADMIN
-            </span>
+            <div className="flex flex-col">
+              <span className="text-sm sm:text-base font-medium tracking-[0.18em] text-white font-serif leading-tight">
+                ELVEN BOUTIQUE
+              </span>
+              <span className="text-[9px] tracking-[0.2em] font-light uppercase text-accent-light">
+                Flower Shop Admin
+              </span>
+            </div>
           </Link>
           <button onClick={closeMobileNav} className="lg:hidden text-accent-light hover:text-white p-1">
             <X className="w-5 h-5" />

@@ -75,11 +75,16 @@ const CustomerLayout: React.FC = () => {
                 <img
                   src={logo}
                   alt="Elven Boutique Logo"
-                  className="w-9 h-9 sm:w-10 sm:h-10 object-contain bg-white rounded-full p-1 sm:p-1.5 shadow-sm border border-secondary-dark/60 transition-transform duration-300 group-hover:scale-105"
+                  className="w-9 h-9 sm:w-10 sm:h-10 object-contain bg-white rounded-full p-1 sm:p-1.5 shadow-xs border border-secondary-dark/60 transition-transform duration-300 group-hover:scale-105"
                 />
-                <span className="text-base sm:text-xl font-medium tracking-widest text-primary font-serif">
-                  ELVEN BOUTIQUE
-                </span>
+                <div className="flex flex-col">
+                  <span className="text-base sm:text-lg font-medium tracking-[0.18em] text-primary font-serif leading-tight">
+                    ELVEN BOUTIQUE
+                  </span>
+                  <span className="text-[9px] sm:text-[10px] tracking-[0.2em] uppercase font-light text-text-light">
+                    Boutique Flower Shop
+                  </span>
+                </div>
               </Link>
             </div>
 
@@ -194,9 +199,12 @@ const CustomerLayout: React.FC = () => {
               <div className="space-y-6">
                 {/* Header inside drawer */}
                 <div className="flex items-center justify-between pb-4 border-b border-secondary-dark">
-                  <div className="flex items-center space-x-2.5">
+                  <div className="flex items-center space-x-3">
                     <img src={logo} alt="Elven Logo" className="w-8 h-8 object-contain bg-white rounded-full p-1 border border-secondary-dark/60" />
-                    <span className="font-serif font-semibold text-primary text-sm tracking-wider">ELVEN BOUTIQUE</span>
+                    <div>
+                      <span className="font-serif font-medium text-primary text-sm tracking-[0.15em] block leading-tight">ELVEN BOUTIQUE</span>
+                      <span className="text-[9px] tracking-[0.2em] font-light uppercase text-text-light block">Boutique Flower Shop</span>
+                    </div>
                   </div>
                   <button onClick={closeMobileMenu} className="p-1.5 text-text-light hover:text-primary rounded-lg">
                     <X className="w-5 h-5" />

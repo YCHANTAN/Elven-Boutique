@@ -13,21 +13,26 @@ const Footer: React.FC = () => {
               <img
                 src={logo}
                 alt="Elven Boutique Logo"
-                className="w-9 h-9 sm:w-10 sm:h-10 object-contain bg-white p-1.5 rounded-full shadow-sm border border-white/30"
+                className="w-9 h-9 sm:w-10 sm:h-10 object-contain bg-white p-1.5 rounded-full shadow-xs border border-white/30"
               />
-              <span className="text-lg sm:text-xl font-medium tracking-wider text-white font-serif">
-                ELVEN BOUTIQUE
-              </span>
+              <div className="flex flex-col">
+                <span className="text-lg sm:text-xl font-medium tracking-[0.15em] text-white font-serif leading-tight">
+                  ELVEN BOUTIQUE
+                </span>
+                <span className="text-[10px] tracking-[0.2em] font-light uppercase text-accent-light">
+                  Boutique Flower Shop
+                </span>
+              </div>
             </Link>
-            <p className="text-xs sm:text-sm text-accent-light leading-relaxed max-w-xs">
-              Hand-crafted bouquets, fresh plants, and bespoke arrangements. Creating moments of natural wonder and calm elegance.
+            <p className="text-xs sm:text-sm text-accent-light font-light leading-relaxed max-w-xs">
+              Handcrafted bouquets, fresh seasonal blooms, and bespoke floral arrangements.
             </p>
           </div>
 
           {/* Categories */}
           <div>
             <h3 className="text-xs sm:text-sm font-semibold tracking-wider text-white uppercase mb-3 sm:mb-4">Collections</h3>
-            <ul className="space-y-2 sm:space-y-2.5 text-xs sm:text-sm text-accent-light">
+            <ul className="space-y-2 sm:space-y-2.5 text-xs sm:text-sm text-accent-light font-light">
               <li><Link to="/?category=Roses" className="hover:text-white transition-colors">Fresh Roses</Link></li>
               <li><Link to="/?category=Tulips" className="hover:text-white transition-colors">Spring Tulips</Link></li>
               <li><Link to="/?category=Lilies" className="hover:text-white transition-colors">Elegant Lilies</Link></li>
@@ -35,10 +40,10 @@ const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Customer Service */}
+          {/* Customer Care */}
           <div>
             <h3 className="text-xs sm:text-sm font-semibold tracking-wider text-white uppercase mb-3 sm:mb-4">Customer Care</h3>
-            <ul className="space-y-2 sm:space-y-2.5 text-xs sm:text-sm text-accent-light">
+            <ul className="space-y-2 sm:space-y-2.5 text-xs sm:text-sm text-accent-light font-light">
               <li><Link to="/about" className="hover:text-white transition-colors">Our Story</Link></li>
               <li><Link to="/orders" className="hover:text-white transition-colors">Track Order</Link></li>
               <li><Link to="/cart" className="hover:text-white transition-colors">Shopping Cart</Link></li>
@@ -48,24 +53,12 @@ const Footer: React.FC = () => {
 
           {/* Contact Details */}
           <div>
-            <h3 className="text-xs sm:text-sm font-semibold tracking-wider text-white uppercase mb-3 sm:mb-4">The Boutique</h3>
-            <ul className="space-y-2.5 sm:space-y-3 text-xs sm:text-sm text-accent-light">
-              <li className="flex items-start">
-                <span className="mr-2">📍</span>
-                <span>12 Elven Woods Lane, Valoria</span>
-              </li>
-              <li className="flex items-center">
-                <span className="mr-2">📞</span>
-                <span>+1 (555) 732-3583</span>
-              </li>
-              <li className="flex items-center">
-                <span className="mr-2">✉️</span>
-                <span>hello@elvenboutique.com</span>
-              </li>
-              <li className="flex items-start">
-                <span className="mr-2">⏳</span>
-                <span>Mon - Sat: 9:00 AM - 6:00 PM</span>
-              </li>
+            <h3 className="text-xs sm:text-sm font-semibold tracking-wider text-white uppercase mb-3 sm:mb-4">Flower Shop</h3>
+            <ul className="space-y-2 sm:space-y-2.5 text-xs sm:text-sm text-accent-light font-light">
+              <li>104 Botanical Avenue, Manila</li>
+              <li>+63 (02) 8732-3583</li>
+              <li>hello@elvenboutique.com</li>
+              <li>Mon - Sat: 8:00 AM - 7:00 PM</li>
             </ul>
           </div>
         </div>

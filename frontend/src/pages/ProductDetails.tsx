@@ -1,14 +1,17 @@
 import React, { useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ShoppingCart, ArrowLeft, Heart, Eye, Check } from 'lucide-react';
 import API from '../services/api';
 import { Product } from '../types';
 import { useCart } from '../context/CartContext';
+import { useToast } from '../context/ToastContext';
 
 const ProductDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const { addToCart, getItemInCartQty } = useCart();
+  const { showSnackbar } = useToast();
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
@@ -52,6 +55,11 @@ const ProductDetails: React.FC = () => {
 
   const handleAddToCart = (e: React.MouseEvent) => {
     addToCart(product, quantity, e);
+    showSnackbar(
+      `Added ${quantity} × "${product.name}" to bouquet cart`,
+      'View Cart',
+      () => navigate('/cart')
+    );
     setAdded(true);
     setTimeout(() => setAdded(false), 1200);
   };
