@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import API from '../../services/api';
 import { DashboardMetrics, Order } from '../../types';
+import { SalesReportControl } from '../../components/admin/SalesReportControl';
 
 const Dashboard: React.FC = () => {
   // Fetch dashboard metrics
@@ -16,14 +17,16 @@ const Dashboard: React.FC = () => {
     },
   });
 
-  // Fetch recent orders
-  const { data: recentOrders = [], isLoading: loadingOrders } = useQuery<Order[]>({
-    queryKey: ['adminRecentOrders'],
+  // Fetch all orders
+  const { data: allOrders = [], isLoading: loadingOrders } = useQuery<Order[]>({
+    queryKey: ['adminAllOrders'],
     queryFn: async () => {
       const res: any = await API.get('/orders');
-      return res.data.slice(0, 5);
+      return res.data;
     },
   });
+
+  const recentOrders = allOrders.slice(0, 5);
 
   if (loadingMetrics || loadingOrders) {
     return (
@@ -57,6 +60,8 @@ const Dashboard: React.FC = () => {
       transition={{ duration: 0.3 }}
       className="space-y-6 sm:space-y-8"
     >
+      {/* Sales Report Download Control */}
+      <SalesReportControl orders={allOrders} />
       {/* Overview Stat Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4 lg:gap-6">
         {/* Total Sales */}
