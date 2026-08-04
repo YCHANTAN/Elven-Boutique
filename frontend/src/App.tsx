@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
+import { ToastProvider } from './context/ToastContext';
 
 // Layouts
 import CustomerLayout from './layouts/CustomerLayout';
@@ -37,36 +38,38 @@ const queryClient = new QueryClient({
 const App: React.FC = () => {
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <CartProvider>
-          <BrowserRouter>
-            <Routes>
-              {/* Customer Routes */}
-              <Route path="/" element={<CustomerLayout />}>
-                <Route index element={<Home />} />
-                <Route path="products/:id" element={<ProductDetails />} />
-                <Route path="cart" element={<Cart />} />
-                <Route path="checkout" element={<Checkout />} />
-                <Route path="orders" element={<OrderTracking />} />
-                <Route path="about" element={<About />} />
-                <Route path="login" element={<Login />} />
-              </Route>
+      <ToastProvider>
+        <AuthProvider>
+          <CartProvider>
+            <BrowserRouter>
+              <Routes>
+                {/* Customer Routes */}
+                <Route path="/" element={<CustomerLayout />}>
+                  <Route index element={<Home />} />
+                  <Route path="products/:id" element={<ProductDetails />} />
+                  <Route path="cart" element={<Cart />} />
+                  <Route path="checkout" element={<Checkout />} />
+                  <Route path="orders" element={<OrderTracking />} />
+                  <Route path="about" element={<About />} />
+                  <Route path="login" element={<Login />} />
+                </Route>
 
-              {/* Admin Routes */}
-              <Route path="/admin" element={<AdminLayout />}>
-                <Route index element={<Dashboard />} />
-                <Route path="products" element={<ProductManagement />} />
-                <Route path="categories" element={<CategoryManagement />} />
-                <Route path="orders" element={<OrderManagement />} />
-                <Route path="customers" element={<CustomerManagement />} />
-              </Route>
+                {/* Admin Routes */}
+                <Route path="/admin" element={<AdminLayout />}>
+                  <Route index element={<Dashboard />} />
+                  <Route path="products" element={<ProductManagement />} />
+                  <Route path="categories" element={<CategoryManagement />} />
+                  <Route path="orders" element={<OrderManagement />} />
+                  <Route path="customers" element={<CustomerManagement />} />
+                </Route>
 
-              {/* Catch-all Redirect */}
-              <Route path="*" element={<Home />} />
-            </Routes>
-          </BrowserRouter>
-        </CartProvider>
-      </AuthProvider>
+                {/* Catch-all Redirect */}
+                <Route path="*" element={<Home />} />
+              </Routes>
+            </BrowserRouter>
+          </CartProvider>
+        </AuthProvider>
+      </ToastProvider>
     </QueryClientProvider>
   );
 };
