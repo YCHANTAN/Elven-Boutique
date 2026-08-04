@@ -55,7 +55,7 @@ const Footer: React.FC = () => {
           <div>
             <h3 className="text-xs sm:text-sm font-semibold tracking-wider text-white uppercase mb-3 sm:mb-4">Flower Shop</h3>
             <ul className="space-y-2 sm:space-y-2.5 text-xs sm:text-sm text-accent-light font-light">
-              <li>104 Botanical Avenue, Manila</li>
+              <li>104 Botanical Avenue, Cebu City</li>
               <li>+63 (02) 8732-3583</li>
               <li>hello@elvenboutique.com</li>
               <li>Mon - Sat: 8:00 AM - 7:00 PM</li>

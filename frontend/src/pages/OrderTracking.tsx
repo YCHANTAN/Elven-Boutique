@@ -208,15 +208,8 @@ const OrderTracking: React.FC = () => {
 
               {/* Order Specifications Receipt */}
               <div className="bg-white border border-secondary-dark rounded-2xl p-5 sm:p-8 shadow-soft space-y-6">
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-secondary-dark pb-3 gap-3">
+                <div className="flex justify-between items-center border-b border-secondary-dark pb-3">
                   <h3 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-accent-dark">Receipt Summary</h3>
-                  <button
-                    onClick={() => generateReceiptPDF(trackedOrder)}
-                    className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-primary/30 text-primary hover:bg-primary hover:text-secondary text-xs font-semibold transition-all shadow-sm"
-                  >
-                    <Download className="w-3.5 h-3.5 shrink-0" />
-                    <span>Download PDF Receipt</span>
-                  </button>
                 </div>
 
                 {/* Delivery Info */}

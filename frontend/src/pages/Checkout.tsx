@@ -87,13 +87,6 @@ const Checkout: React.FC = () => {
               <span className="text-text-light text-[10px] sm:text-xs font-semibold uppercase tracking-wider block">Order Number</span>
               <p className="font-mono font-bold text-primary text-sm sm:text-base mt-0.5">{confirmedOrder.orderNumber}</p>
             </div>
-            <button
-              onClick={() => generateReceiptPDF(confirmedOrder)}
-              className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-primary/30 text-primary hover:bg-primary hover:text-secondary text-xs font-semibold transition-all shadow-sm"
-            >
-              <Download className="w-3.5 h-3.5 shrink-0" />
-              <span>Download PDF</span>
-            </button>
             <div className="sm:text-right">
               <span className="text-text-light text-[10px] sm:text-xs font-semibold uppercase tracking-wider block">Order Date</span>
               <p className="font-semibold text-primary-dark text-xs sm:text-sm mt-0.5">
@@ -279,7 +272,7 @@ const Checkout: React.FC = () => {
               rows={3}
               {...register('deliveryAddress')}
               className="form-input text-xs sm:text-sm resize-none"
-              placeholder="123 Blossom Avenue, Suite 4B, Valoria"
+              placeholder="123 Blossom Avenue, Suite 4B, Cebu City"
             />
             {errors.deliveryAddress && (
               <p className="text-xs text-danger mt-1.5 font-medium">{errors.deliveryAddress.message}</p>
