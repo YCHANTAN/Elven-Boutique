@@ -7,6 +7,7 @@ import { Plus, Edit2, Trash2, X, AlertTriangle } from 'lucide-react';
 import API from '../../services/api';
 import { Category } from '../../types';
 import { useToast } from '../../context/ToastContext';
+import BackButton from '../../components/ui/BackButton';
 
 const categorySchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -108,11 +109,14 @@ const CategoryManagement: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8 p-1 sm:p-2">
+    <div className="space-y-6 p-1 sm:p-2">
       <div className="flex justify-between items-center pb-5 border-b border-secondary-dark">
-        <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-text-light">Store Configuration</span>
-          <h1 className="text-2xl font-serif text-primary-dark mt-1">Categories</h1>
+        <div className="flex items-center space-x-3">
+          <BackButton to="/admin" label="Back to Dashboard" />
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-wider text-text-light">Store Configuration</span>
+            <h1 className="text-2xl font-serif text-primary-dark mt-1">Categories</h1>
+          </div>
         </div>
         <button onClick={openAddModal} className="btn-primary flex flex-row items-center justify-center space-x-1.5 whitespace-nowrap text-xs py-3 px-6">
           <Plus className="w-4 h-4 shrink-0" />

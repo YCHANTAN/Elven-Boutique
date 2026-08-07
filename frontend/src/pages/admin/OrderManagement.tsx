@@ -4,6 +4,7 @@ import { ClipboardList, Eye, CheckCircle2, X } from 'lucide-react';
 import API from '../../services/api';
 import { Order, OrderStatus } from '../../types';
 import { useToast } from '../../context/ToastContext';
+import BackButton from '../../components/ui/BackButton';
 
 const OrderManagement: React.FC = () => {
   const queryClient = useQueryClient();
@@ -57,9 +58,12 @@ const OrderManagement: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center pb-4 border-b border-secondary-dark">
-        <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-text-light font-sans">Sales Log</span>
-          <h1 className="text-xl font-serif text-primary-dark">Orders</h1>
+        <div className="flex items-center space-x-3">
+          <BackButton to="/admin" label="Back to Dashboard" />
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-wider text-text-light font-sans">Sales Log</span>
+            <h1 className="text-xl font-serif text-primary-dark">Orders</h1>
+          </div>
         </div>
       </div>
 

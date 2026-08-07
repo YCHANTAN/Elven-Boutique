@@ -7,6 +7,7 @@ import { Plus, Edit2, Trash2, X, Search, SlidersHorizontal, Image } from 'lucide
 import API from '../../services/api';
 import { Product, Category, ProductStatus } from '../../types';
 import { useToast } from '../../context/ToastContext';
+import BackButton from '../../components/ui/BackButton';
 
 const productSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -143,9 +144,12 @@ const ProductManagement: React.FC = () => {
     <div className="space-y-6">
       {/* Header */}
       <div className="flex justify-between items-center pb-4 border-b border-secondary-dark">
-        <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-text-light font-sans">Store Inventory</span>
-          <h1 className="text-xl font-serif text-primary-dark">Products</h1>
+        <div className="flex items-center space-x-3">
+          <BackButton to="/admin" label="Back to Dashboard" />
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-wider text-text-light font-sans">Store Inventory</span>
+            <h1 className="text-xl font-serif text-primary-dark">Products</h1>
+          </div>
         </div>
         <button onClick={openAddModal} className="btn-primary flex flex-row items-center justify-center space-x-1.5 whitespace-nowrap text-xs">
           <Plus className="w-4 h-4 shrink-0" />

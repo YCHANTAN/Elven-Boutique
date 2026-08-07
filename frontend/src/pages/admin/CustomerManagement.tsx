@@ -4,6 +4,7 @@ import { Users } from 'lucide-react';
 import { motion } from 'framer-motion';
 import API from '../../services/api';
 import { CustomerProfile } from '../../types';
+import BackButton from '../../components/ui/BackButton';
 
 const CustomerManagement: React.FC = () => {
   // Fetch customers list
@@ -20,12 +21,15 @@ const CustomerManagement: React.FC = () => {
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
-      className="space-y-8 p-1 sm:p-2"
+      className="space-y-6 p-1 sm:p-2"
     >
       <div className="flex justify-between items-center pb-5 border-b border-secondary-dark">
-        <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-text-light font-sans">CRM Logs</span>
-          <h1 className="text-2xl font-serif text-primary-dark mt-1">Customers</h1>
+        <div className="flex items-center space-x-3">
+          <BackButton to="/admin" label="Back to Dashboard" />
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-wider text-text-light font-sans">CRM Logs</span>
+            <h1 className="text-2xl font-serif text-primary-dark mt-1">Customers</h1>
+          </div>
         </div>
       </div>
 

@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import API from '../../services/api';
 import { DashboardMetrics, Order } from '../../types';
 import { SalesReportControl } from '../../components/admin/SalesReportControl';
+import BackButton from '../../components/ui/BackButton';
 
 const Dashboard: React.FC = () => {
   // Fetch dashboard metrics
@@ -60,6 +61,10 @@ const Dashboard: React.FC = () => {
       transition={{ duration: 0.3 }}
       className="space-y-6 sm:space-y-8"
     >
+      <div className="-mb-2">
+        <BackButton to="/" label="Back to Storefront" />
+      </div>
+
       {/* Sales Report Download Control */}
       <SalesReportControl orders={allOrders} />
       {/* Overview Stat Cards */}
