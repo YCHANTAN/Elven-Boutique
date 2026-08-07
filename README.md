@@ -159,14 +159,18 @@ cd backend
 npm install
 ```
 
-Configure your environment variables in `backend/.env`:
+Configure your environment variables in `backend/.env` (you can copy `backend/.env.example`):
 
 ```env
 PORT=5000
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/elven_boutique?schema=public"
+# Replace with your own PostgreSQL database credentials:
+DATABASE_URL="postgresql://<username>:<password>@localhost:5432/<database_name>?schema=public"
 JWT_SECRET="elven_boutique_secret_key_2026"
 NODE_ENV="development"
 ```
+
+> **Note on Custom Database Usage**: Prisma ORM dynamically reads `DATABASE_URL` from `backend/.env`. You can use any PostgreSQL database instance (local PostgreSQL server, Supabase, Neon, Railway, Docker container, etc.). Running `npx prisma migrate dev` will automatically initialize all required tables, relations, and enums on your target database.
+
 
 ---
 
