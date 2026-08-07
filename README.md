@@ -21,8 +21,6 @@
   - [1. Clone & Setup Backend](#1-clone--setup-backend)
   - [2. Database Migration & Seeding](#2-database-migration--seeding)
   - [3. Setup & Run Frontend](#3-setup--run-frontend)
-- [🔄 System Flow & Business Logic](#-system-flow--business-logic)
-- [📋 Assessment Requirements Checklist](#-assessment-requirements-checklist)
 
 ---
 
@@ -266,45 +264,4 @@ npm run dev
 
 *The customer website will be live on [http://localhost:5173](http://localhost:5173).*
 
----
 
-## 🔄 System Flow & Business Logic
-
-```
-+-------------------+             +------------------+             +--------------------+
-|  Customer Store   |             |   Express API    |             |  PostgreSQL DB     |
-| (React / Vite)    |             |  (Node / TS)     |             |  (Prisma ORM)      |
-+---------+---------+             +--------+---------+             +---------+----------+
-          |                                |                                 |
-          | --- 1. Browse & Order -------> | --- Create Order Transaction -> |
-          |                                |                                 |
-          | <--- 2. Receive Confirmation - | <--- Updated Stock & CRM ----- |
-          |                                |                                 |
-          |                                |                                 |
-+---------v---------+                      |                                 |
-|  Admin Dashboard  | <--- 3. Realtime ----|                                 |
-| (Management Logs) |      Order Logs      |                                 |
-+-------------------+                      |                                 |
-```
-
-1. **Product Availability**: When an admin toggles a product to `INACTIVE`, the API filters out the product from public queries. When stock reaches `0`, it switches to `OUT_OF_STOCK` automatically.
-2. **Order & Inventory Transaction**: Submitting an order creates an order record, decrements stock atomically, and creates or updates a Customer profile based on their email address.
-3. **Cancellation Restock**: Cancelling an order via the admin panel triggers a database transaction that returns item quantities to active stock.
-
----
-
-## 📋 Assessment Requirements Checklist
-
-- [x] **Customer Home Page**: Logo, Navbar, Hero Banner, Categories, Featured Bouquets, Footer.
-- [x] **Product Listing**: 10+ items, Search, Category filter, Price sort, Responsive grid.
-- [x] **Product Details**: Photo, description, stock status, quantity picker, related items.
-- [x] **Shopping Cart**: Real-time quantity updates, persistent state in `localStorage`.
-- [x] **Checkout & Receipts**: Detail collection form, multi-payment options, downloadable PDF receipts.
-- [x] **Order Tracking**: Order lookup by ID, status timeline, PDF re-download.
-- [x] **Admin Authentication**: JWT login with pre-configured admin account.
-- [x] **Admin Dashboard**: Overview metrics (Products, Orders, Customers, Revenue), 7-day sales graph.
-- [x] **Product Management**: Full CRUD, stock control, active/inactive toggles, confirm dialogs.
-- [x] **Category Management**: Category CRUD, deletion guard for active product assignment.
-- [x] **Order Management**: Order tabular log, status state machine, cancellation restocking.
-- [x] **Customer Management**: CRM table with completed orders and total purchase tracking.
-- [x] **PDF Exports**: Instant downloadable customer PDF receipts & admin PDF sales reports.
