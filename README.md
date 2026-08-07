@@ -18,7 +18,6 @@
   - [2. Database Migration & Seeding](#2-database-migration--seeding)
   - [3. Setup & Run Frontend](#3-setup--run-frontend)
 - [🔄 System Flow & Business Logic](#-system-flow--business-logic)
-- [📱 Desktop & Mobile Previews](#-desktop--mobile-previews)
 - [📋 Assessment Requirements Checklist](#-assessment-requirements-checklist)
 
 ---
@@ -232,22 +231,6 @@ npm run dev
 1. **Product Availability**: When an admin toggles a product to `INACTIVE`, the API filters out the product from public queries. When stock reaches `0`, it switches to `OUT_OF_STOCK` automatically.
 2. **Order & Inventory Transaction**: Submitting an order creates an order record, decrements stock atomically, and creates or updates a Customer profile based on their email address.
 3. **Cancellation Restock**: Cancelling an order via the admin panel triggers a database transaction that returns item quantities to active stock.
-
----
-
-## 📱 Desktop & Mobile Previews
-
-### Customer Storefront
-| Desktop View | Mobile View |
-| :---: | :---: |
-| *Hero & Featured Bouquets* | *Responsive Product Grid & Mobile Nav* |
-| ![Storefront Desktop Placeholder](frontend/src/assets/hero.png) | ![Storefront Mobile Placeholder](frontend/src/assets/hero.png) |
-
-### Admin Dashboard
-| Management Dashboard | Sales PDF Report |
-| :---: | :---: |
-| *Metrics & Order Tracking* | *Sales Analytics PDF Export* |
-| ![Admin Desktop Placeholder](frontend/src/assets/Elven-Boutique-Logo.png) | ![Admin Report Placeholder](frontend/src/assets/Elven-Boutique-Logo.png) |
 
 ---
 
