@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { ShoppingCart, ArrowLeft, Heart, Eye, Check } from 'lucide-react';
+import { ShoppingCart, Heart, Eye, Check } from 'lucide-react';
 import API from '../services/api';
 import { Product } from '../types';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
+import BackButton from '../components/ui/BackButton';
 
 const ProductDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -38,12 +39,11 @@ const ProductDetails: React.FC = () => {
 
   if (error || !data) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-16 text-center">
+      <div className="max-w-7xl mx-auto px-4 py-16 text-center space-y-4">
         <p className="text-danger font-medium">Flower details could not be found.</p>
-        <Link to="/" className="btn-secondary mt-6 flex items-center justify-center max-w-xs mx-auto">
-          <ArrowLeft className="w-4 h-4 mr-2" />
-          Back to Shop
-        </Link>
+        <div>
+          <BackButton to="/" label="Back to Shop" />
+        </div>
       </div>
     );
   }
@@ -65,12 +65,11 @@ const ProductDetails: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       {/* Back button */}
-      <Link to="/" className="inline-flex items-center text-xs font-semibold text-text-light hover:text-primary mb-8 transition-colors">
-        <ArrowLeft className="w-4 h-4 mr-2" />
-        Back to Shop
-      </Link>
+      <div className="mb-6">
+        <BackButton to="/" label="Back to Shop" />
+      </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16 items-start">
         {/* Product Image */}

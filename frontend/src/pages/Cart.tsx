@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Trash2, ShoppingBag, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useCart } from '../context/CartContext';
+import BackButton from '../components/ui/BackButton';
 
 const Cart: React.FC = () => {
   const { cartItems, updateQuantity, removeFromCart, subtotal, total } = useCart();
@@ -13,9 +14,12 @@ const Cart: React.FC = () => {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
-        className="max-w-3xl mx-auto px-4 py-20 text-center space-y-6"
+        className="max-w-3xl mx-auto px-4 py-16 sm:py-20 text-center space-y-6"
       >
-        <div className="text-4xl">👜</div>
+        <div className="flex justify-start">
+          <BackButton to="/" label="Back to Shop" />
+        </div>
+        <div className="text-4xl pt-4">👜</div>
         <h2 className="text-xl font-serif text-primary-dark">Your cart is empty</h2>
         <p className="text-sm text-text-light font-light max-w-sm mx-auto">
           It looks like you haven’t added any flowers to your bag yet. Explore our fresh bouquets to find the perfect arrangement.
@@ -36,6 +40,10 @@ const Cart: React.FC = () => {
       transition={{ duration: 0.3 }}
       className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12"
     >
+      <div className="mb-6">
+        <BackButton to="/" label="Continue Shopping" />
+      </div>
+
       <h1 className="text-xl sm:text-2xl font-serif text-primary-dark mb-6 sm:mb-10">Shopping Cart</h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 items-start">

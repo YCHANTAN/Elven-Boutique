@@ -7,6 +7,7 @@ import API from '../services/api';
 import { Order, OrderStatus } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { generateReceiptPDF } from '../utils/generateReceiptPDF';
+import BackButton from '../components/ui/BackButton';
 
 const OrderTracking: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -119,6 +120,10 @@ const OrderTracking: React.FC = () => {
       transition={{ duration: 0.3 }}
       className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12"
     >
+      <div className="mb-6">
+        <BackButton to="/" label="Back to Shop" />
+      </div>
+
       <h1 className="text-xl sm:text-2xl font-serif text-primary-dark mb-6 sm:mb-10 text-center">Track Your Order</h1>
 
       {/* Tracker Lookup Bar */}

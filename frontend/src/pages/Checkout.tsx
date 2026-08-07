@@ -2,13 +2,14 @@ import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { CheckCircle, ArrowRight, Clipboard, ShoppingBag, ArrowLeft, Download } from 'lucide-react';
+import { CheckCircle, ArrowRight, Clipboard, ShoppingBag, Download } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useCart } from '../context/CartContext';
 import API from '../services/api';
 import { Order } from '../types';
 import { generateReceiptPDF } from '../utils/generateReceiptPDF';
+import BackButton from '../components/ui/BackButton';
 
 const checkoutSchema = z.object({
   customerName: z.string().min(2, 'Name must be at least 2 characters'),
@@ -70,6 +71,10 @@ const Checkout: React.FC = () => {
         transition={{ duration: 0.35 }}
         className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-6 sm:space-y-8"
       >
+        <div className="flex justify-start">
+          <BackButton to="/" label="Back to Shop" />
+        </div>
+
         <div className="text-center space-y-3 sm:space-y-4">
           <div className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-naturalGreen/10 text-naturalGreen">
             <CheckCircle className="w-7 h-7 sm:w-8 sm:h-8" />
@@ -189,6 +194,10 @@ const Checkout: React.FC = () => {
       transition={{ duration: 0.3 }}
       className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12"
     >
+      <div className="mb-6">
+        <BackButton to="/cart" label="Back to Cart" />
+      </div>
+
       <h1 className="text-xl sm:text-2xl font-serif text-primary-dark mb-6 sm:mb-10">Checkout</h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 items-start">
@@ -292,10 +301,7 @@ const Checkout: React.FC = () => {
           </div>
 
           <div className="pt-4 border-t border-secondary-dark flex flex-col-reverse sm:flex-row justify-between items-center gap-4">
-            <Link to="/cart" className="inline-flex items-center text-xs font-semibold text-text-light hover:text-primary transition-colors">
-              <ArrowLeft className="w-4 h-4 mr-1.5" />
-              Return to Cart
-            </Link>
+            <BackButton to="/cart" label="Return to Cart" />
             <button
               type="submit"
               disabled={submitting}

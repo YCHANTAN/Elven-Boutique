@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, Compass, Heart, Shield } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import BackButton from '../components/ui/BackButton';
 
 const About: React.FC = () => {
   return (
@@ -11,6 +12,10 @@ const About: React.FC = () => {
       transition={{ duration: 0.3 }}
       className="pb-16 sm:pb-20"
     >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
+        <BackButton to="/" label="Back to Shop" />
+      </div>
+
       {/* Story Banner */}
       <section className="bg-secondary-dark/60 py-12 sm:py-20 px-4 sm:px-6 text-center border-b border-secondary-dark">
         <div className="max-w-2xl mx-auto space-y-3 sm:space-y-4">

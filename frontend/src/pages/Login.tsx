@@ -8,6 +8,7 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { KeyRound, Mail, ArrowRight } from 'lucide-react';
 import logo from '../assets/Elven-Boutique-Logo.png';
+import BackButton from '../components/ui/BackButton';
 
 const loginSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -56,8 +57,12 @@ const Login: React.FC = () => {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35 }}
-      className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-16"
+      className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-12"
     >
+      <div className="mb-6">
+        <BackButton to="/" label="Back to Shop" />
+      </div>
+
       <div className="bg-white border border-secondary-dark rounded-2xl shadow-premium overflow-hidden grid grid-cols-1 md:grid-cols-2 min-h-[480px]">
         {/* Left Side: Symbolic Flower Banner */}
         <div className="relative min-h-[200px] sm:min-h-[240px] md:min-h-full bg-primary-dark overflow-hidden flex flex-col justify-end p-6 sm:p-8 text-white">
