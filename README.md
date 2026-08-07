@@ -209,10 +209,11 @@ ElvenBoutique/
 
 ### 1. Clone & Setup Backend
 
-Navigate to the backend directory and install dependencies:
+Clone the repository, navigate to the backend directory, and install dependencies:
 
 ```bash
-cd backend
+git clone https://github.com/YCHANTAN/Elven-Boutique.git
+cd Elven-Boutique/backend
 npm install
 ```
 
