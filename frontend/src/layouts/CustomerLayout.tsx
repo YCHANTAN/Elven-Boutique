@@ -141,9 +141,11 @@ const CustomerLayout: React.FC = () => {
                     <Link
                       to="/admin"
                       onClick={closeMobileMenu}
-                      className="hidden xs:inline-flex text-xs font-semibold text-primary hover:text-primary-light px-3 py-1.5 border border-primary/20 rounded-full transition-all"
+                      className="inline-flex items-center space-x-1.5 text-xs font-semibold text-white bg-primary hover:bg-primary-light px-3 py-1.5 rounded-full shadow-xs transition-all"
+                      title="Return to Admin Dashboard"
                     >
-                      Admin Panel
+                      <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                      <span>Admin Dashboard</span>
                     </Link>
                   )}
                   <div className="flex items-center space-x-1">

@@ -115,7 +115,7 @@ const Login: React.FC = () => {
                     type="email"
                     {...register('email')}
                     className="form-input !pl-10 text-xs sm:text-sm"
-                    placeholder="admin@elvenboutique.com"
+                    placeholder="your.email@example.com"
                   />
                 </div>
                 {errors.email && (
@@ -150,12 +150,6 @@ const Login: React.FC = () => {
                 {!submitting && <ArrowRight className="w-4 h-4 shrink-0" />}
               </button>
             </form>
-          </div>
-
-          <div className="pt-4 border-t border-secondary-dark/60 text-center">
-            <p className="text-[11px] text-text-light leading-relaxed">
-              Default Admin: <span className="font-mono font-bold text-primary">admin@elvenboutique.com</span> / <span className="font-mono font-bold text-primary">admin123</span>
-            </p>
           </div>
         </div>
       </div>
