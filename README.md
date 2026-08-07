@@ -5,6 +5,10 @@
 ---
 
 ## 📋 Table of Contents
+- [📸 Application Screenshots](#-application-screenshots)
+  - [Customer Storefront Experience](#-customer-storefront-experience)
+  - [Admin Dashboard & Store Operations](#-admin-dashboard--store-operations)
+  - [Responsive Mobile Views](#-responsive-mobile-views)
 - [✨ Key Features](#-key-features)
   - [Customer Storefront](#customer-storefront)
   - [Admin Dashboard](#admin-dashboard)
@@ -19,6 +23,56 @@
   - [3. Setup & Run Frontend](#3-setup--run-frontend)
 - [🔄 System Flow & Business Logic](#-system-flow--business-logic)
 - [📋 Assessment Requirements Checklist](#-assessment-requirements-checklist)
+
+---
+
+## 📸 Application Screenshots
+
+### 🛍️ Customer Storefront Experience
+
+| Home / Landing | Flower Selection & Catalog |
+| :---: | :---: |
+| ![Storefront Home](screenshots/desktop/Customer/Customer-Main.png) | ![Flower Catalog](screenshots/desktop/Customer/Customer-FlowerSelection.png) |
+
+| Product Details & Customization | Shopping Cart |
+| :---: | :---: |
+| ![Product Details](screenshots/desktop/Customer/Customer-FlowerDetails.png) | ![Shopping Cart](screenshots/desktop/Customer/Customer-Cart.png) |
+
+| Checkout Details Form | Order Confirmation Modal |
+| :---: | :---: |
+| ![Checkout Details](screenshots/desktop/Customer/Customer-CheckoutDetails.png) | ![Order Confirmed](screenshots/desktop/Customer/Customer-OrderConfirmed.png) |
+
+| Order Tracking Timeline | PDF Receipt Export |
+| :---: | :---: |
+| ![Order Tracking](screenshots/desktop/Customer/Customer-Track.png) | ![Customer Receipt PDF](screenshots/desktop/Customer/Customer-Receipt.png) |
+
+| Our Story & Brand Vision |
+| :---: |
+| ![Our Story](screenshots/desktop/Customer/Customer-CompanyStory.png) |
+
+---
+
+### 🛡️ Admin Dashboard & Store Operations
+
+| Portal Authentication | Dashboard Analytics & Revenue Graph |
+| :---: | :---: |
+| ![Admin Login](screenshots/desktop/Admin/Admin-Login.png) | ![Admin Dashboard](screenshots/desktop/Admin/Admin-Dashboard.png) |
+
+| Inventory & Stock Management | Category Management |
+| :---: | :---: |
+| ![Admin Products](screenshots/desktop/Admin/Admin-Products.png) | ![Admin Categories](screenshots/desktop/Admin/Admin-Categories.png) |
+
+| Order Sales Log & Status Updates | Customer CRM Records |
+| :---: | :---: |
+| ![Admin Orders](screenshots/desktop/Admin/Admin-Orders.png) | ![Admin Customers](screenshots/desktop/Admin/Admin-Customers.png) |
+
+---
+
+### 📱 Responsive Mobile Views
+
+| Customer Storefront Mobile | Admin Dashboard Mobile |
+| :---: | :---: |
+| ![Customer Mobile View](screenshots/mobile/Customer.jpg) | ![Admin Mobile View](screenshots/mobile/Admin.jpg) |
 
 ---
 
@@ -86,7 +140,7 @@
 | **PDF Generation** | jsPDF + autoTable | Client-side PDF generation for receipts and sales reports |
 | **Backend** | Node.js + Express + TS | Type-safe RESTful API services |
 | **ORM** | Prisma ORM | Data modeling, migrations, and type-safe database queries |
-| **Database** | PostgreSQL | Relational database management system |
+| **Database** | PostgreSQL / Supabase | Relational database management system with connection pooling |
 | **Auth** | JWT + Bcryptjs | Password hashing and bearer token authentication |
 
 ---
@@ -121,6 +175,12 @@ ElvenBoutique/
 │   │   └── utils/            # PDF generation utilities
 │   └── package.json
 │
+├── screenshots/              # Desktop & mobile application preview images
+│   ├── desktop/
+│   │   ├── Customer/         # Storefront workflow screenshots
+│   │   └── Admin/            # Admin management dashboard screenshots
+│   └── mobile/               # Mobile viewport screenshots
+│
 ├── PROJECT_REQUIREMENTS.md   # Requirement specification document
 ├── AGENTS.md                 # Design language & project rules
 └── README.md                 # Project documentation
@@ -145,7 +205,7 @@ ElvenBoutique/
 
 ### Prerequisites
 * **Node.js**: `v18.0.0` or higher
-* **PostgreSQL**: Local database instance running on port `5432`
+* **PostgreSQL**: Local database instance or Supabase cloud instance
 
 ---
 
@@ -162,14 +222,13 @@ Configure your environment variables in `backend/.env` (you can copy `backend/.e
 
 ```env
 PORT=5000
-# Replace with your own PostgreSQL database credentials:
+# Replace with your own PostgreSQL or Supabase credentials:
 DATABASE_URL="postgresql://<username>:<password>@localhost:5432/<database_name>?schema=public"
 JWT_SECRET="elven_boutique_secret_key_2026"
 NODE_ENV="development"
 ```
 
 > **Note on Custom Database Usage**: Prisma ORM dynamically reads `DATABASE_URL` from `backend/.env`. You can use any PostgreSQL database instance (local PostgreSQL server, Supabase, Neon, Railway, Docker container, etc.). Running `npx prisma migrate dev` will automatically initialize all required tables, relations, and enums on your target database.
-
 
 ---
 
